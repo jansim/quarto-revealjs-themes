@@ -36,3 +36,9 @@
   description: >
     Outdoors calm on survey paper. Contour maps, ridgelines, pine ink and
     yellow alpine trail signs, plus elevation-profile overviews.
+- title: Green Vortex
+  path: themes/green-vortex.html
+  image: screenshots/green-vortex/title.png
+  description: >
+    Off-white paper and a spiral of nested green polygons. Title and section
+    slides sit on the vortex; white on black whenever a slide asks for it.

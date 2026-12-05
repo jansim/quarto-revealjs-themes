@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" font-family="Figtree, Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="480" height="260" fill="#ffffff"/>
+  <g stroke="#dde4df" stroke-width="1">
+    <line x1="56" y1="40" x2="460" y2="40"/><line x1="56" y1="100" x2="460" y2="100"/>
+    <line x1="56" y1="160" x2="460" y2="160"/>
+  </g>
+  <line x1="56" y1="220" x2="460" y2="220" stroke="#17201b" stroke-width="1.5"/>
+  <g fill="#66726b" text-anchor="end"><text x="46" y="225">0</text><text x="46" y="165">2k</text><text x="46" y="105">4k</text><text x="46" y="45">6k</text></g>
+  <rect x="90" y="109" width="80" height="111" fill="#2fb26a"/>
+  <rect x="210" y="108" width="80" height="112" fill="#005c31"/>
+  <rect x="330" y="68" width="80" height="152" fill="#002813"/>
+  <g fill="#17201b" text-anchor="middle"><text x="130" y="244">Adelie</text><text x="250" y="244">Chinstrap</text><text x="370" y="244">Gentoo</text></g>
+</svg>

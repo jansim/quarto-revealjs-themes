@@ -1,0 +1,18 @@
+<section id="$idprefix$title-slide"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$ class="quarto-title-block vortex-title">
+<div class="vortex-title-block">
+$if(subtitle)$
+<p class="subtitle">$subtitle$</p>
+$endif$
+<h1 class="title">$title$</h1>
+$if(by-author)$
+<div class="vortex-meta">
+$for(by-author)$
+<p class="vortex-author">$if(by-author.url)$<a href="$by-author.url$">$endif$$by-author.name.literal$$if(by-author.url)$</a>$endif$</p>
+$endfor$
+<p class="vortex-byline">$for(by-author)$$for(by-author.affiliations)$<span class="vortex-affiliation">$it.name$</span>$endfor$$endfor$$if(date)$<span class="vortex-date">$date$</span>$endif$</p>
+</div>
+$elseif(date)$
+<div class="vortex-meta"><p class="vortex-byline"><span class="vortex-date">$date$</span></p></div>
+$endif$
+</div>
+</section>
