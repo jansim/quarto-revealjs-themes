@@ -1,0 +1,31 @@
+<script>
+// Size the subtitle's dimension line to the title text. A wrapped title's box
+// is wider than its lines, so the width is measured from the text itself.
+(function () {
+  function fit() {
+    var slide = document.getElementById("title-slide");
+    var title = slide && slide.querySelector(".title");
+    var subtitle = slide && slide.querySelector(".subtitle");
+    if (!title || !subtitle || !title.offsetWidth) return;
+    var range = document.createRange();
+    range.selectNodeContents(title);
+    var left = Infinity, right = -Infinity;
+    Array.prototype.forEach.call(range.getClientRects(), function (r) {
+      if (!r.width) return;
+      left = Math.min(left, r.left);
+      right = Math.max(right, r.right);
+    });
+    if (right <= left) return;
+    // client rects are scaled with the deck; convert back to slide pixels
+    var scale = title.getBoundingClientRect().width / title.offsetWidth;
+    slide.style.setProperty("--bp-title-width", (right - left) / scale + "px");
+  }
+  function init() {
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+  }
+  if (window.Reveal && Reveal.isReady && Reveal.isReady()) init();
+  else if (window.Reveal) Reveal.on("ready", init);
+  else window.addEventListener("load", init);
+})();
+</script>

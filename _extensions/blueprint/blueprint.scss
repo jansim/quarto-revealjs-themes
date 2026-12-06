@@ -327,13 +327,14 @@ $code-bg: transparent !default;
     letter-spacing: 0.01em;
   }
 
-  // |——— SUBTITLE ———|
+  // |——— SUBTITLE ———|, as wide as the title text (measured in blueprint.html)
   .subtitle {
     grid-area: 3 / 1 / 4 / -1;
     display: flex;
     align-items: center;
     gap: 16px;
-    width: 640px;
+    width: var(--bp-title-width, 640px);
+    min-width: max-content;
     margin: 0;
     font-family: $font-family-monospace;
     font-size: 15px;
@@ -440,17 +441,23 @@ $code-bg: transparent !default;
     gap: 18px;
     margin: 0;
 
-    // circled letter on a leader line
+    // circled letter on a leader line running to the end of the title; the
+    // item stretches to the h1's width and the padding leaves a 48px square
+    // for the letter (percentages resolve against the h1)
     &::before {
       content: counter(bp-section, upper-alpha);
-      width: 48px;
-      padding-right: 96px;
-      font: 19px/48px $font-family-monospace;
+      width: auto;
+      height: 48px;
+      padding-right: calc(100% - 48px);
+      // a 49.5px line box centres the capital's ink (not the font's em box)
+      // in the circle; h1's letter-spacing would push it off-centre sideways
+      font: 19px/49.5px $font-family-monospace;
+      letter-spacing: 0;
       text-align: center;
       color: $bp-yellow;
       background:
         radial-gradient(circle at 24px 50%, transparent 21.5px, $bp-yellow 22px 24px, transparent 24.5px),
-        linear-gradient($bp-yellow, $bp-yellow) 48px 50% / 96px 1.5px no-repeat;
+        linear-gradient($bp-yellow, $bp-yellow) 48px 50% / calc(100% - 48px) 1.5px no-repeat;
     }
 
     &::after {
