@@ -1,0 +1,35 @@
+---
+title: "Green Vortex"
+subtitle: "What the shared sample deck doesn't show"
+date: 2026-12-05
+format:
+  green-vortex-revealjs:
+    footer: "Green Vortex"
+    # shape behind the title slide: triangle, square, pentagon, hexagon or octagon
+    vortex: square
+---
+
+# A section
+
+`# Heading` opens a section on the vortex. Without a shape of their own, sections take turns: square, triangle, hexagon, octagon.
+
+# Or pick one {vortex="hexagon"}
+
+`# Or pick one {vortex="hexagon"}`
+
+## White on black {background-color="black"}
+
+Any dark `background-color` flips a slide:
+
+1. Lists, `inline code` and [links](#/a-section) turn light
+2. Code blocks and callouts follow
+
+```bash
+git init
+```
+
+## End of section {.center background-color="black"}
+
+Any questions?
+
+[Back to the start](#/a-section)
