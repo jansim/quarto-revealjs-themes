@@ -21,7 +21,7 @@ format:
 ```
 
 The [example deck](https://jansim.github.io/quarto-revealjs-themes/examples/green-vortex/)
-([source](../../examples/green-vortex/index.qmd)) shows the vortex shapes and dark slides.
+([source](../../examples/green-vortex/index.qmd)) is the shared sample deck plus the vortex shapes and dark slides.
 
 Everything is plain Quarto: there are no custom classes to learn. The theme works
 at Quarto's default 1050 × 700 and at 16:9 (`width: 1280`, `height: 720`).
