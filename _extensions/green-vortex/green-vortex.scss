@@ -170,7 +170,11 @@ $gv-callouts: (
   .slides section figure > p, .slides section .quarto-figure > p { margin: 0; }
   .slides section img { border-radius: 6px; }
   .slides section img.slide-logo, .slides section .r-stretch { border-radius: 0; }
-  figcaption, .figure-caption, .quarto-figure figcaption, .slides section caption {
+  // the image sits flush in its figure: no reveal block margin, no inline baseline gap,
+  // so the caption lands right under it
+  .slides section figure img, .slides section .quarto-figure img { margin: 0; vertical-align: top; }
+  .slides section img.r-stretch:has(+ .caption) { margin-bottom: 0; }
+  figcaption, .figure-caption, .quarto-figure figcaption, .slides section caption, .slides section p.caption {
     font-size: 20px; line-height: 1.45; color: $gv-muted; text-align: left; margin-top: 12px;
   }
   .quarto-figure-center > figure > p, .quarto-figure-center > figure > figcaption { text-align: left; }

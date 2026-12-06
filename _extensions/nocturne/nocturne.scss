@@ -445,3 +445,12 @@ $code-bg: transparent !default;
     text-decoration: none;
   }
 }
+
+// Figures: the image sits flush (no reveal block margin, no inline baseline
+// gap), so its caption lands right under it.
+.reveal .slides section figure > p { margin: 0; }
+.reveal .slides section figure img,
+.reveal .slides section .quarto-figure img { margin: 0; vertical-align: top; }
+.reveal .slides section img.r-stretch:has(+ .caption) { margin-bottom: 0; }
+.reveal .slides section figcaption,
+.reveal .slides section p.caption { margin-top: 12px; }

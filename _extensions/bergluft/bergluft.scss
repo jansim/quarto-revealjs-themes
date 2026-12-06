@@ -154,7 +154,12 @@ $berg-callouts: (
   .callout-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 32px; }
   .slides section figure, .slides section .quarto-figure { margin: 0; }
   .slides section img { border-radius: 2px; }
-  figcaption, .figure-caption, .quarto-figure figcaption, caption {
+  // the image sits flush in its figure: no reveal block margin, no inline baseline gap,
+  // so the caption lands right under it
+  .slides section figure > p { margin: 0; }
+  .slides section figure img, .slides section .quarto-figure img { margin: 0; vertical-align: top; }
+  .slides section img.r-stretch:has(+ .caption) { margin-bottom: 0; }
+  figcaption, .figure-caption, .quarto-figure figcaption, caption, .slides section p.caption {
     font-size: 20px; line-height: 1.45; color: $berg-ink-soft; text-align: left; margin-top: 12px;
   }
 
