@@ -1,5 +1,26 @@
 {{< include ../template.qmd >}}
 
+# Green Vortex extras {vortex="hexagon"}
+
+Sections take turns between shapes; pick one with `{vortex="hexagon"}`.
+
+## White on black {background-color="black"}
+
+Any dark `background-color` flips a slide:
+
+1. Lists, `inline code` and [links](#/title-slide) turn light
+2. Code blocks and callouts follow
+
+```bash
+git init
+```
+
+## End of section {.center background-color="black"}
+
+Any questions?
+
+[Back to the start](#/title-slide)
+
 ---
 format: green-vortex-revealjs
 ---
