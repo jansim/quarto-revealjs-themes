@@ -13,6 +13,7 @@ can compare them side by side on the
 | **[Scholar](https://jansim.github.io/quarto-revealjs-themes/themes/scholar.html)**: the journal article, projected, with book serifs, booktabs tables, running heads and small-caps labels | `scholar-revealjs` | [![Scholar](screenshots/scholar.png)](https://jansim.github.io/quarto-revealjs-themes/themes/scholar.html) |
 | **[Brutalist Pop](https://jansim.github.io/quarto-revealjs-themes/themes/pop.html)**: neo-brutalist UI energy, with thick black outlines, hard offset shadows and flat primaries | `pop-revealjs` | [![Brutalist Pop](screenshots/pop.png)](https://jansim.github.io/quarto-revealjs-themes/themes/pop.html) |
 | **[Bergluft](https://jansim.github.io/quarto-revealjs-themes/themes/bergluft.html)**: outdoors calm on survey paper, with contour maps, ridgelines and yellow alpine trail signs ([extras](_extensions/bergluft/README.md)) | `bergluft-revealjs` | [![Bergluft](screenshots/bergluft.png)](https://jansim.github.io/quarto-revealjs-themes/themes/bergluft.html) |
+| **[Green Vortex](https://jansim.github.io/quarto-revealjs-themes/themes/green-vortex.html)**: off-white paper and a spiral of nested green polygons behind title and section slides ([extras](_extensions/green-vortex/README.md)) | `green-vortex-revealjs` | [![Green Vortex](screenshots/green-vortex.png)](https://jansim.github.io/quarto-revealjs-themes/themes/green-vortex.html) |
 
 ## Use
 

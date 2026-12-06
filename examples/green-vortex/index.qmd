@@ -1,0 +1,100 @@
+---
+title: "Green Vortex"
+subtitle: "An example deck"
+author:
+  - name: Your Name
+    affiliations: Your Institute
+date: 2026-12-05
+format:
+  green-vortex-revealjs:
+    footer: "Green Vortex · example deck"
+    logo: images/logo.svg
+    # shape behind the title slide: triangle, square, pentagon, hexagon or octagon
+    vortex: square
+---
+
+## Paper by default
+
+Content slides sit on off-white paper, with a stepped band along the top.
+
+- Plain bullets with [links](https://quarto.org/) and `inline code`
+    - and nested ones
+- ~~Strikethrough~~ and **bold**
+
+## Callouts
+
+:::: {.columns}
+
+::: {.column}
+::: {.callout-note}
+A note, with `inline code`.
+:::
+
+::: {.callout-tip}
+A tip.
+:::
+
+::: {.callout-important}
+Something important.
+:::
+:::
+
+::: {.column}
+::: {.callout-warning}
+A warning.
+:::
+
+::: {.callout-caution}
+A caution.
+:::
+:::
+
+::::
+
+## Tabs and annotated code
+
+::: {.panel-tabset}
+
+### Python
+
+```python
+total = sum(values) # <1>
+mean = total / len(values) # <2>
+```
+1. Add everything up.
+2. Divide by the count.
+
+### R
+
+```r
+mean(values)
+```
+
+:::
+
+## Quote and footnote
+
+> A quote sits behind a green rule.
+
+A sentence with a footnote.[^1]
+
+::: aside
+An aside, for sources and small print.
+:::
+
+[^1]: Footnotes collect at the bottom of the slide.
+
+# Pick a shape {vortex="hexagon"}
+
+Set it with `{vortex="hexagon"}`; otherwise sections take turns.
+
+## White on black {background-color="black"}
+
+1. Any dark `background-color` flips a slide
+2. Lists, code and [links](#/title-slide) turn light
+
+## End of section {.center background-color="black"}
+
+Any questions?
+
+[Back to the start](#/title-slide)

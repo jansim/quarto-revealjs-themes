@@ -1,0 +1,514 @@
+/*-- scss:defaults --*/
+
+// Green Vortex: off-white paper for teaching slides, a spiral of nested green
+// polygons for title and section slides, white on black wherever you ask for it.
+
+$gv-deep: #002813 !default;        // vortex ramp, darkest to lightest
+$gv-forest: #005c31 !default;
+$gv-leaf: #2fb26a !default;
+$gv-mint: #7be091 !default;
+$gv-dew: #dbfdce !default;
+$gv-green: #36864f !default;       // bullets, rules, progress
+$gv-ink-green: #2b6e40 !default;   // links, subheadings, emphasis
+$gv-paper: #f8f9f6 !default;
+$gv-card: #ffffff !default;
+$gv-ink: #17201b !default;
+$gv-ink-soft: #4e5a53 !default;
+$gv-muted: #66726b !default;
+$gv-rule: #dde4df !default;
+$gv-chip: #e3efe5 !default;
+$gv-night: #0a0d0b !default;
+$gv-night-text: #f4f7f3 !default;
+$gv-night-muted: #b8c4bc !default;
+$gv-night-card: #101813 !default;
+$gv-night-chip-text: #a8f0b8 !default;
+$gv-warning: #c98a12 !default;
+$gv-caution: #a0461c !default;
+$gv-number: #2c6b8f !default;
+
+$font-family-sans-serif: "Figtree", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif !default;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !default;
+
+$body-bg: $gv-paper !default;
+$body-color: $gv-ink !default;
+$link-color: $gv-ink-green !default;
+$selection-bg: $gv-dew !default;
+$selection-color: $gv-ink !default;
+$presentation-font-size-root: 25px !default;
+$presentation-line-height: 1.4 !default;
+$presentation-heading-font: $font-family-sans-serif !default;
+$presentation-heading-color: $gv-ink !default;
+$presentation-heading-font-weight: 800 !default;
+$presentation-heading-line-height: 1.1 !default;
+$presentation-heading-letter-spacing: -0.02em !default;
+$presentation-heading-text-transform: none !default;
+$presentation-h1-font-size: 76px !default;
+$presentation-h2-font-size: 46px !default;
+$presentation-h3-font-size: 28px !default;
+$presentation-h4-font-size: 25px !default;
+$presentation-block-margin: 18px !default;
+$code-color: $gv-forest !default;
+$code-bg: $gv-chip !default;
+$code-block-bg: $gv-card !default;
+$code-block-border-color: $gv-rule !default;
+$code-block-font-size: 16px !default;
+$callout-color-note: $gv-green !default;
+$callout-color-tip: $gv-leaf !default;
+$callout-color-important: $gv-deep !default;
+$callout-color-warning: $gv-warning !default;
+$callout-color-caution: $gv-caution !default;
+
+/*-- scss:rules --*/
+
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap");
+
+$pad-x: 72px;
+$pad-top: 50px;
+
+// a square turned 18 degrees: the vortex's own step, used for bullets
+@mixin turned-square($size, $color, $outline: false) {
+  content: ""; position: absolute; left: 0; width: $size; height: $size; box-sizing: border-box;
+  transform: rotate(18deg);
+  @if $outline { border: 2.5px solid $color; background: none; }
+  @else { background: $color; }
+}
+
+@mixin label($size: 15px, $color: $gv-mint) {
+  font-family: $font-family-sans-serif; font-size: $size; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: $color;
+}
+
+@function gv-icon($path) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='#{$path}' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+// name: (edge colour, header tint, icon path)
+$gv-callouts: (
+  "note": ($gv-green, #eaf3ec, "M10,2 a8,8 0 1,0 0.01,0 Z M10,9 V14 M10,6.2 V6.5"),
+  "tip": ($gv-leaf, #eaf7ee, "M7,15 H13 M8,18 H12 M10,2 A5.5,5.5 0 0,0 7,12 V13 H13 V12 A5.5,5.5 0 0,0 10,2 Z"),
+  "important": ($gv-deep, #e8ecea, "M10,2 a8,8 0 1,0 0.01,0 Z M10,5.5 V11 M10,14 V14.3"),
+  "warning": ($gv-warning, #fbf3e2, "M10,2.5 L18.5,17 H1.5 Z M10,8 V12 M10,14.5 V14.8"),
+  "caution": ($gv-caution, #f7ebe5, "M6.5,2 H13.5 L18,6.5 V13.5 L13.5,18 H6.5 L2,13.5 V6.5 Z M10,6 V11 M10,13.8 V14.1"),
+);
+
+.reveal {
+  font-feature-settings: "kern";
+  -webkit-font-smoothing: antialiased;
+
+  // ---------------------------------------------------------------- base
+
+  .slides section { text-align: left; }
+  .slides > section.slide, .slides > section > section.slide {
+    padding: $pad-top $pad-x 0; box-sizing: border-box;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  .slides section h2 { margin: 0 0 28px; }
+  .slides section h3 { margin: 0 0 12px; font-weight: 700; letter-spacing: -0.01em; color: $gv-ink-green; }
+  .slides section h4 { margin: 0 0 10px; font-weight: 700; letter-spacing: -0.01em; }
+  h1 em, h2 em, h3 em, .title em { font-style: normal; color: $gv-ink-green; }
+  p { margin: 0 0 18px; }
+  strong, b { font-weight: 700; }
+  em { font-style: italic; }
+  a { color: $gv-ink-green; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.15em; }
+  a:hover { color: $gv-forest; }
+  mark { background: $gv-dew; color: $gv-ink; padding: 0 0.15em; border-radius: 2px; }
+  del, s { color: $gv-muted; }
+  // no ligatures in code: -> and != should look like what you type
+  code, pre { font-family: $font-family-monospace; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+  p code, li code, td code, th code, dd code, .callout code, figcaption code, caption code {
+    font-size: 0.86em; font-weight: 500; padding: 0.06em 0.28em; border-radius: 0.18em;
+    background: $gv-chip; color: $gv-forest;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  h1 code, h2 code, h3 code, .title code {
+    font-size: 0.92em; font-weight: 700; padding: 0; background: none; color: $gv-ink-green;
+  }
+
+  // ---------------------------------------------------------------- lists
+
+  .slides section {
+    ul, ol { margin: 0 0 22px; padding: 0; list-style: none; display: block; }
+    li { position: relative; margin: 0 0 12px; line-height: 1.38; }
+    ul > li { padding-left: 34px; }
+    ul > li::before { @include turned-square(10px, $gv-green); top: 0.56em; }
+    ul ul, ol ul, ul ol, ol ol { margin: 12px 0 0; }
+    li li { font-size: 0.86em; color: $gv-ink-soft; }
+    ul ul > li, ol ul > li { padding-left: 30px; }
+    ul ul > li::before, ol ul > li::before { @include turned-square(9px, $gv-green, true); top: 0.6em; }
+
+    // numbers: native markers, so they sit on the text's baseline and honour start=
+    ol { list-style: decimal outside; padding-left: 1em; }
+    ol > li { padding-left: 0.75em; }
+    ol > li::marker {
+      content: counter(list-item) ".";
+      font-family: $font-family-monospace; font-size: 0.8em; font-weight: 700; color: $gv-ink-green;
+    }
+
+    // tabsets, footnotes and task lists keep no bullet
+    ul.panel-tabset-tabby > li, ul.task-list > li { padding-left: 0; }
+    ul.panel-tabset-tabby > li::before, ul.task-list > li::before { content: none; }
+    ul.task-list input[type="checkbox"] {
+      -webkit-appearance: none; appearance: none; display: inline-block; position: relative;
+      font-size: inherit; width: 0.78em !important; height: 0.78em !important; margin: 0 0.5em 0 0 !important; vertical-align: -0.04em;
+      border: 2px solid $gv-green; border-radius: 4px; background: $gv-card; box-sizing: border-box;
+    }
+    ul.task-list input[type="checkbox"]:checked {
+      background: $gv-green url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 90% no-repeat;
+    }
+  }
+
+  // ---------------------------------------------------------------- columns, figures, tables
+
+  .columns { display: flex; gap: 48px; margin-bottom: 18px; }
+  .columns > .column { flex: 1 1 0; min-width: 0; width: auto; }
+  .columns > .column[style*="width"] { flex: 0 1 auto; }
+  .columns > .column > :last-child { margin-bottom: 0; }
+
+  .slides section figure, .slides section .quarto-figure { margin: 0 0 18px; }
+  .slides section figure > p, .slides section .quarto-figure > p { margin: 0; }
+  .slides section img { border-radius: 6px; }
+  .slides section img.slide-logo, .slides section .r-stretch { border-radius: 0; }
+  figcaption, .figure-caption, .quarto-figure figcaption, .slides section caption {
+    font-size: 15px; line-height: 1.45; color: $gv-muted; text-align: left; margin-top: 10px;
+  }
+  .quarto-figure-center > figure > p, .quarto-figure-center > figure > figcaption { text-align: left; }
+
+  table { border-collapse: collapse; font-size: 0.76em; line-height: 1.35; width: 100%; margin: 0 0 22px; }
+  table caption { caption-side: top; padding: 0 0 10px; margin: 0; }
+  // rules sit on the rows, so they run unbroken across cells at any zoom
+  table th, table td { padding: 9px 18px 9px 0; border: 0; vertical-align: baseline; }
+  table th { font-weight: 700; }
+  table thead tr { border: 0; border-bottom: 2px solid $gv-green; }
+  table tbody tr { border: 0; border-bottom: 1px solid $gv-rule; }
+  table tbody tr:last-child { border-bottom: 0; }
+  table tbody tr:nth-child(odd) { background: none; }
+  table th:last-child, table td:last-child { padding-right: 0; }
+  table td, table th { font-variant-numeric: tabular-nums; }
+
+  .slides section blockquote {
+    width: auto; margin: 0 0 22px; padding: 2px 0 2px 22px;
+    border-left: 0.16em solid $gv-green; background: none; box-shadow: none;
+    font-style: normal; color: $gv-ink-soft; font-size: 1.02em;
+    p:last-child { margin-bottom: 0; }
+  }
+
+  // footnotes and asides: Quarto gathers both in an <aside> at the foot of the slide
+  .slides section > aside, .slides section aside.aside {
+    position: absolute; left: $pad-x; right: $pad-x; top: auto; bottom: 50px; width: auto; margin: 0;
+    font-size: 15px; line-height: 1.45; color: $gv-muted;
+    p { margin: 0 0 4px; }
+    ol.aside-footnotes { margin: 6px 0 0; padding-left: 1.5em; font-size: 15px; }
+    ol.aside-footnotes > li { margin: 0 0 2px; padding: 0 0 0 0.2em; font-size: 15px; color: $gv-muted; }
+    ol.aside-footnotes > li::marker { font-size: 14px; }
+    ol.aside-footnotes > li p { display: inline; }
+  }
+  sup, .footnote-ref { color: $gv-ink-green; }
+  a.footnote-ref { text-decoration: none; }
+
+  // ---------------------------------------------------------------- code
+
+  div.sourceCode {
+    background: $gv-card; border: 1px solid $gv-rule; border-radius: 10px; margin: 0 0 18px; overflow: hidden;
+  }
+  div.sourceCode pre, pre.sourceCode { background: none; border: 0; margin: 0; box-shadow: none; width: 100% !important; }
+  pre code, div.sourceCode pre code {
+    font-family: $font-family-monospace; font-size: 16px; font-weight: 400; line-height: 1.7;
+    padding: 16px 22px; max-height: 470px; background: none; color: $gv-ink;
+  }
+  div.sourceCode pre code { display: block; width: max-content; min-width: 100%; box-sizing: border-box; }
+  div.sourceCode pre code > span { display: inline-block; min-width: 100%; }
+  pre.numberSource code > span { left: 0; }
+  pre.numberSource code > span > a:first-child::before {
+    color: #a3ada7; left: -0.4em; font-family: $font-family-monospace; font-variant-numeric: tabular-nums;
+  }
+  div.sourceCode pre code.has-line-highlights > span:not(.highlight-line) { opacity: 0.35; }
+  div.sourceCode pre code.has-line-highlights > span.highlight-line { background: none; }
+  .code-with-filename .code-with-filename-file {
+    background: none; border: 0; padding: 0 0 8px; margin: 0;
+    pre { background: none; padding: 0; font-family: $font-family-monospace; font-size: 14px; color: $gv-muted; }
+    pre strong { font-weight: 500; }
+  }
+  .code-copy-button { color: $gv-muted; }
+  .cell-output pre code, .cell-output-stdout pre code { color: $gv-ink-soft; }
+
+  // plain text in a line follows the block's colour (Quarto's default highlighting sets a teal)
+  code.sourceCode > span { color: inherit; }
+
+  // tokens: keywords bold forest, strings rust, comments italic grey, numbers slate blue
+  code span.kw, code span.cf, code span.im, code span.pp { color: $gv-forest; font-weight: 700; font-style: normal; }
+  code span.fu, code span.bu { color: $gv-ink-green; font-style: normal; }
+  code span.st, code span.ss, code span.ch, code span.vs, code span.sc { color: $gv-caution; font-style: normal; }
+  code span.dv, code span.bn, code span.fl, code span.cn { color: $gv-number; font-style: normal; }
+  code span.co, code span.do, code span.an, code span.cv, code span.in { color: $gv-muted; font-style: italic; }
+  code span.op, code span.ot { color: $gv-ink-soft; font-style: normal; }
+  code span.at, code span.va, code span.dt, code span.ex { color: $gv-ink; font-style: normal; }
+  code span.al, code span.er { color: $gv-caution; font-weight: 700; }
+
+  // code annotations: small circled numbers, muted in the code, green ink in the list
+  .code-annotation-gutter, .code-annotation-gutter-bg { background: none !important; border: 0 !important; }
+  code.sourceCode .code-annotation-anchor, code.sourceCode a.code-annotation-anchor {
+    width: 1.35em; height: 1.35em; line-height: 1.3em; margin: 0.12em 0 0; font-size: 0.72em;
+    color: $gv-muted; border: 1px solid $gv-muted; border-radius: 50%; text-align: center; text-decoration: none;
+  }
+  code.sourceCode .code-annotation-anchor.code-annotation-active { background: $gv-green; border-color: $gv-green; color: #ffffff; }
+  dl.code-annotation-container-grid {
+    grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; row-gap: 6px;
+    margin: 0 0 18px; font-size: 0.76em; line-height: 1.4;
+    dt {
+      width: 1.5em; height: 1.5em; margin: 0.06em 0 0; line-height: 1.4em; font-size: 14px;
+      font-family: $font-family-monospace; font-weight: 700; text-align: center;
+      color: $gv-ink-green; border: 1.5px solid $gv-ink-green; border-radius: 50%; box-sizing: border-box;
+    }
+    dd { margin: 0; }
+  }
+  // the copy button shows on hover, so it never sits on top of a line of code
+  .code-copy-button { opacity: 0; transition: opacity 0.15s; }
+  .code-copy-outer-scaffold:hover .code-copy-button, .code-copy-button:focus-visible { opacity: 1; }
+
+  // ---------------------------------------------------------------- callouts: white body, tinted header, coloured edge
+
+  // reveal.js markup: div.callout > .callout-body > (.callout-title, .callout-content)
+  // sizes in em, so callouts scale with .smaller like the text around them
+  .slides section div.callout, .slides section div.callout.callout-style-default, .slides section div.callout.callout-style-simple {
+    margin: 0 0 18px; padding: 0; box-shadow: none;
+    border: 1px solid $gv-rule; border-left: 5px solid var(--gv-callout); border-radius: 10px;
+    background: $gv-card; overflow: hidden;
+    font-size: 0.76em; line-height: 1.42;
+
+    div.callout-body { display: block; margin: 0 !important; padding: 0; font-weight: 400; }
+    div.callout-title {
+      display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 16px;
+      background: var(--gv-callout-tint) !important; border: 0; opacity: 1;
+      font-size: 1em; font-weight: 700; color: $gv-ink;
+      p { margin: 0 !important; color: inherit; font-size: 1em; }
+      strong { font-weight: 700; }
+    }
+    .callout-icon-container { display: flex; flex: none; margin: 0; padding: 0; }
+    .callout-icon::before {
+      content: "" !important; display: block; width: 1em; height: 1em; margin: 0 !important; padding: 0 !important;
+      background-color: var(--gv-callout) !important; background-image: none !important;
+      -webkit-mask: var(--gv-callout-icon) center / contain no-repeat;
+      mask: var(--gv-callout-icon) center / contain no-repeat;
+    }
+    div.callout-content { padding: 10px 16px 12px !important; color: $gv-ink; }
+    div.callout-content p { margin: 0 0 10px !important; }
+    div.callout-content > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+    ul, ol { margin-bottom: 10px; }
+    div.sourceCode { margin: 4px 0 10px; }
+
+    // without a title (appearance="simple" or title=""): icon and text on one row
+    &:not(.callout-titled) div.callout-body { display: flex; align-items: flex-start; gap: 10px; padding: 0 0 0 16px; }
+    &:not(.callout-titled) .callout-icon-container { padding-top: calc(10px + 0.2em); }
+    &:not(.callout-titled) div.callout-content { flex: 1; min-width: 0; padding-left: 0 !important; }
+    &:not(.callout-titled) div.callout-content > :first-child { margin-top: 0 !important; }
+    &.no-icon .callout-icon-container { display: none; }
+  }
+  // appearance="simple": the title on the card itself, no tinted header
+  .slides section div.callout.callout-style-simple div.callout-title {
+    width: auto; background: none !important; padding-bottom: 0;
+  }
+  // appearance="minimal": a coloured rule and the text, nothing else
+  .slides section div.callout.callout-style-minimal {
+    background: none; border: 0; border-left: 5px solid var(--gv-callout); border-radius: 0;
+  }
+  @each $name, $spec in $gv-callouts {
+    div.callout.callout-#{$name} {
+      --gv-callout: #{nth($spec, 1)};
+      --gv-callout-tint: #{nth($spec, 2)};
+      --gv-callout-icon: #{gv-icon(nth($spec, 3))};
+    }
+  }
+
+  // ---------------------------------------------------------------- tabsets
+
+  .panel-tabset {
+    margin: 0 0 18px;
+    ul.panel-tabset-tabby {
+      display: flex; gap: 6px; margin: 0 0 16px; padding: 0; border-bottom: 1px solid $gv-rule;
+      > li { margin: 0; }
+      a {
+        display: block; padding: 6px 14px; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent;
+        font-size: 20px; font-weight: 600; color: $gv-muted; text-decoration: none; background: none;
+      }
+      li.active a, a[aria-selected="true"] { color: $gv-ink; border-bottom-color: $gv-green; }
+    }
+    .tab-content { border: 0; padding: 0; }
+  }
+
+  // ---------------------------------------------------------------- chrome: footer, slide number, progress, band, logo
+
+  .footer, .footer.footer-default {
+    left: 0; right: 0; bottom: 14px; width: auto; text-align: center;
+    font-family: $font-family-sans-serif; font-size: 13px !important; color: $gv-muted;
+  }
+  .footer p { margin: 0; }
+  .footer a { color: inherit; }
+  .slide-number {
+    top: 10px !important; right: 16px !important; bottom: auto !important;
+    background: none !important; padding: 0 !important;
+    font-family: $font-family-monospace; font-size: 13px !important; color: $gv-ink !important;
+  }
+  .slide-number a { color: inherit; text-decoration: none; }
+  // the menu stays on the m key; its button would crowd the footer
+  .slide-menu-button { display: none; }
+  .progress { height: 4px; background: rgba(54, 134, 79, 0.14); color: $gv-green; }
+
+  // the stepped band: five vortex greens along the top edge of light slides
+  // (only on paper: any background of a slide's own, a colour, photo, video or iframe, drops it)
+  .backgrounds .slide-background:not(.stack):not([style*="background"]) > .slide-background-content:not([style*="background"]):not(:has(video, iframe))::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+    background: linear-gradient(90deg,
+      $gv-deep 0 20%, $gv-forest 20% 40%, $gv-leaf 40% 60%, $gv-mint 60% 80%, $gv-dew 80% 100%);
+  }
+
+  // logo: title slide only, on a white tile so any full-colour logo reads on the vortex
+  .slide-logo { display: none !important; }
+  &:has(#title-slide.present) .slide-logo {
+    display: block !important; right: 72px !important; bottom: 56px !important; left: auto !important; top: auto !important;
+    max-height: 72px !important; max-width: 220px !important; height: auto; width: auto;
+    padding: 12px 16px; background: #ffffff; border-radius: 10px; box-sizing: content-box;
+  }
+  &:has(#title-slide.present) .footer { display: none !important; }
+
+  // ---------------------------------------------------------------- dark slides: vortex, black, dark photos
+
+  &.has-dark-background {
+    .slide-number { color: $gv-night-text !important; }
+    .footer { color: $gv-night-muted; }
+    .progress { background: rgba(255, 255, 255, 0.14); color: $gv-mint; }
+  }
+
+  .slides section.has-dark-background {
+    color: $gv-night-text;
+    h1, h2, h4, h5, h6 { color: $gv-night-text; }
+    h3, h1 em, h2 em, h3 em, h1 code, h2 code, h3 code { color: $gv-mint; }
+    a { color: $gv-mint; }
+    a:hover { color: $gv-dew; }
+    strong { color: #ffffff; }
+    del, s { color: $gv-night-muted; }
+    mark { background: rgba(123, 224, 145, 0.3); color: #ffffff; }
+    p code, li code, td code, th code, .callout code {
+      background: rgba(123, 224, 145, 0.14); color: $gv-night-chip-text;
+    }
+    li li { color: #d4ddd7; }
+    ul > li::before { background: $gv-mint; }
+    ul ul > li::before, ol ul > li::before { background: none; border-color: $gv-mint; }
+    ol > li::marker { color: $gv-mint; }
+    blockquote { color: #d4ddd7; border-left-color: $gv-mint; }
+    figcaption, caption, aside, aside ol.aside-footnotes > li { color: $gv-night-muted; }
+    sup, .footnote-ref { color: $gv-mint; }
+    table tbody tr { border-bottom-color: rgba(255, 255, 255, 0.16); }
+    table thead tr { border-bottom-color: $gv-mint; }
+
+    div.sourceCode { background: $gv-night-card; border-color: rgba(255, 255, 255, 0.16); }
+    pre code, div.sourceCode pre code { color: #e9f5ea; }
+    pre.numberSource code > span > a:first-child::before { color: #5d6b62; }
+    code span.kw, code span.cf, code span.im, code span.pp { color: $gv-mint; }
+    code span.fu, code span.bu { color: $gv-night-chip-text; }
+    code span.st, code span.ss, code span.ch, code span.vs, code span.sc { color: #f2a66b; }
+    code span.dv, code span.bn, code span.fl, code span.cn { color: #8cc8ea; }
+    code span.co, code span.do, code span.an, code span.cv, code span.in { color: #8c998f; }
+    code span.op, code span.ot { color: #c3cfc7; }
+    code span.at, code span.va, code span.dt, code span.ex { color: #e9f5ea; }
+
+    div.callout, div.callout.callout-style-default, div.callout.callout-style-simple {
+      background: rgba(10, 20, 14, 0.72); border-color: rgba(255, 255, 255, 0.16);
+      border-left-color: var(--gv-callout);
+      div.callout-title { background: rgba(255, 255, 255, 0.07) !important; color: $gv-night-text; }
+      div.callout-content { color: $gv-night-text; }
+    }
+    div.callout.callout-important { --gv-callout: #{$gv-mint}; }
+
+    .panel-tabset ul.panel-tabset-tabby {
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+      a { color: $gv-night-muted; }
+      li.active a, a[aria-selected="true"] { color: $gv-night-text; border-bottom-color: $gv-mint; }
+    }
+  }
+
+  // photos: dark ones get a soft shadow under the text, light ones a white glow
+  .slides section.has-dark-background[data-background-image]:not(.vortex-section),
+  .slides section.has-dark-background[data-background-video]:not(.vortex-section) {
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.75);
+    div.sourceCode, div.callout, table, code { text-shadow: none; }
+  }
+  .slides section.has-light-background[data-background-image],
+  .slides section[data-background-image]:not(.has-dark-background) {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 22px rgba(255, 255, 255, 0.85);
+    div.sourceCode, div.callout, table, code { text-shadow: none; }
+  }
+
+  // ---------------------------------------------------------------- title slide
+
+  .slides section.vortex-title {
+    top: 0 !important; height: 100%; padding: 0 $pad-x !important; color: $gv-night-text;
+    text-align: left;
+    * { text-align: left; }
+  }
+  .vortex-title-block {
+    position: absolute; left: $pad-x; right: 300px; bottom: 84px;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .vortex-title .subtitle {
+    order: -1; max-width: 560px; margin: 0 0 16px; @include label(18px, $gv-mint); line-height: 1.35;
+  }
+  .vortex-title .title {
+    margin: 0; max-width: 720px; font-size: 68px; line-height: 1.02; font-weight: 800;
+    letter-spacing: -0.025em; color: $gv-night-text;
+  }
+  .vortex-title .title em, .vortex-title .title code { color: $gv-mint; }
+  .vortex-meta { margin-top: 28px; }
+  .vortex-meta p { margin: 0; }
+  .vortex-author { font-size: 23px; font-weight: 600; line-height: 1.35; color: $gv-night-text; }
+  .vortex-author + .vortex-author { margin-top: 2px; }
+  .vortex-author a { color: inherit; text-decoration: none; }
+  .vortex-byline { margin-top: 4px !important; font-size: 17px; line-height: 1.45; color: $gv-night-muted; }
+  .vortex-byline:empty { display: none; }
+  .vortex-byline > span + span::before { content: "\00a0·\00a0"; }
+
+  // ---------------------------------------------------------------- section slides on the vortex
+
+  .slides section.vortex-section {
+    top: 0 !important; height: 100%; padding: 0 $pad-x !important; color: $gv-night-text;
+    &[style*="display: block"] { display: flex !important; flex-direction: column; justify-content: center; }
+    h1 {
+      max-width: 62%; margin: 0; font-size: 76px; line-height: 1.02;
+      letter-spacing: -0.025em; color: $gv-night-text;
+    }
+    h1 + * { margin-top: 24px; }
+    p { max-width: 55%; font-size: 23px; color: #d4ddd7; }
+  }
+
+  // ---------------------------------------------------------------- centred dark slides: "end of section"
+
+  .slides section.center.has-dark-background:not(.vortex-section) {
+    h2 { font-size: 62px; color: $gv-mint; margin-bottom: 18px; }
+    a { text-underline-offset: 0.2em; }
+  }
+
+  // ---------------------------------------------------------------- template classes
+
+  // [phrase]{.alert}: the one phrase to remember
+  span.alert { color: $gv-ink-green; font-weight: 700; }
+  .has-dark-background span.alert { color: $gv-mint; }
+
+  // [phrase]{.highlight}: a dew-green marker
+  span.highlight { background: $gv-dew; color: inherit; padding: 0 0.12em; border-radius: 2px; }
+  .has-dark-background span.highlight { background: rgba(123, 224, 145, 0.3); }
+
+  // [label]{.sticker}: a small tag in the vortex's deepest green
+  span.sticker {
+    display: inline-flex; align-items: center; gap: 0.6em; padding: 0.55em 1em 0.5em 0.9em;
+    background: $gv-deep; border-radius: 6px; @include label(14px, $gv-dew); line-height: 1;
+  }
+  span.sticker::before {
+    content: ""; width: 0.6em; height: 0.6em; background: $gv-mint; transform: rotate(18deg); flex: none;
+  }
+  .has-dark-background span.sticker { background: $gv-dew; color: $gv-deep; }
+  .has-dark-background span.sticker::before { background: $gv-green; }
+}
+
+// the speaker view and print share these colours
+@media print {
+  .reveal .backgrounds .slide-background .slide-background-content::after { content: none; }
+}
