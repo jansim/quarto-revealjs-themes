@@ -39,8 +39,8 @@ $presentation-heading-color: $berg-ink !default;
 $presentation-heading-font-weight: 500 !default;
 $presentation-heading-line-height: 1.1 !default;
 $presentation-heading-letter-spacing: -0.02em !default;
-$presentation-h1-font-size: 79px !default;
-$presentation-h2-font-size: 54px !default;
+$presentation-h1-font-size: 64px !default;
+$presentation-h2-font-size: 44px !default;
 $presentation-h3-font-size: 39px !default;
 $presentation-h4-font-size: 33px !default;
 $presentation-block-margin: 19px !default;
@@ -269,8 +269,8 @@ $berg-callouts: (
   // ---------------------------------------------------------------- title slide
 
   .slides section.bergluft-title { top: 0 !important; height: 700px; padding: 0; }
-  .bergluft-title-block { position: absolute; left: $pad-x; bottom: 96px; width: 725px; text-align: left; }
-  .bergluft-title .title { margin: 0 0 24px; font-size: 83px; font-weight: 500; line-height: 1.02; letter-spacing: -0.025em; color: $berg-ink; }
+  .bergluft-title-block { position: absolute; left: $pad-x; bottom: 96px; width: 620px; text-align: left; }
+  .bergluft-title .title { margin: 0 0 22px; font-size: 68px; font-weight: 500; line-height: 1.02; letter-spacing: -0.025em; color: $berg-ink; }
   .bergluft-title .subtitle { margin: 0; font-size: 32px; line-height: 1.4; color: $berg-ink-soft; }
   .bergluft-title .bergluft-eyebrow { display: none; }
   .bergluft-meta {
@@ -288,7 +288,7 @@ $berg-callouts: (
       display: flex; flex-direction: column; align-items: center; text-align: center;
     }
     .bergluft-eyebrow { display: block; margin: 0 0 18px; @include mono(17px); letter-spacing: 0.12em; text-transform: uppercase; }
-    .title { max-width: 835px; margin: 0 0 18px; font-size: 79px; line-height: 1.04; }
+    .title { max-width: 760px; margin: 0 0 18px; font-size: 64px; line-height: 1.04; }
     .subtitle { margin: 0 0 14px; font-size: 28px; }
     .bergluft-meta { justify-content: center; gap: 0; margin: 0; padding: 0; border: 0; font-size: 28px; color: $berg-ink-soft; }
     .bergluft-meta > span + span::before { content: "\00a0·\00a0"; }
@@ -301,7 +301,7 @@ $berg-callouts: (
   .slides section.bergluft-section {
     top: 0 !important; height: 700px; padding: 0 $pad-x 104px !important; color: $berg-night-text;
     &[style*="display: block"] { display: flex !important; flex-direction: column; justify-content: flex-end; }
-    h1 { max-width: 805px; margin: 0 0 20px; font-size: 79px; line-height: 1.04; letter-spacing: -0.025em; color: $berg-night-text; }
+    h1 { max-width: 700px; margin: 0 0 18px; font-size: 64px; line-height: 1.04; letter-spacing: -0.025em; color: $berg-night-text; }
     h1::before {
       content: var(--berg-section, ""); display: block; margin-bottom: 18px;
       @include mono(18px, $berg-night-muted); font-weight: 400; letter-spacing: 0.1em;
@@ -312,7 +312,7 @@ $berg-callouts: (
 
   .slides section.bergluft-summit {
     padding-top: 80px !important; color: $berg-night-text;
-    h2 { margin: 0 0 19px; font-size: 90px; line-height: 1; letter-spacing: -0.03em; color: $berg-night-text; }
+    h2 { margin: 0 0 16px; font-size: 72px; line-height: 1; letter-spacing: -0.03em; color: $berg-night-text; }
     p { font-size: 28px; color: #B8C2BB; }
     a { color: $berg-night-text; text-underline-offset: 4px; }
     a:hover { color: #E2A07F; }

@@ -34,8 +34,8 @@ $presentation-block-margin: 18px !default;
 $presentation-heading-font: $sch-heading-font !default;
 $presentation-heading-font-weight: 400 !default;
 $presentation-heading-line-height: 1.1 !default;
-$presentation-h1-font-size: 74px !default;
-$presentation-h2-font-size: 52px !default;
+$presentation-h1-font-size: 58px !default;
+$presentation-h2-font-size: 38px !default;
 $presentation-h3-font-size: 20px !default;
 $presentation-title-slide-text-align: center !default;
 
@@ -298,7 +298,7 @@ $code-bg: transparent !default;
   &::after {
     content: "";
     order: 2;
-    width: 669px;
+    width: 576px;
     border-top: 6px double $sch-ink;
   }
 
@@ -311,7 +311,7 @@ $code-bg: transparent !default;
   .title {
     order: 3;
     margin: 0;
-    font-size: 79px;
+    font-size: 64px;
     line-height: 1.06;
   }
 

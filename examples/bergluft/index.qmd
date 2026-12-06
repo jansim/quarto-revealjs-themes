@@ -146,7 +146,7 @@ Trail closed; this can break things.
 ::: {.column width="52%"}
 | Element  | Treatment           | Size  |
 |----------|---------------------|------:|
-| Headings | Instrument Sans 500 | 55 px |
+| Headings | Instrument Sans 500 | 44 px |
 | Body     | Instrument Sans 400 | 33 px |
 | Code     | IBM Plex Mono       | 17 px |
 | Footer   | IBM Plex Mono       | 12 px |
