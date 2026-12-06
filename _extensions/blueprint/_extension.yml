@@ -7,6 +7,7 @@ contributes:
     revealjs:
       theme: [default, blueprint.scss]
       highlight-style: blueprint.theme
+      include-after-body: blueprint.html
       margin: 0
       code-line-numbers: false
       slide-number: true
