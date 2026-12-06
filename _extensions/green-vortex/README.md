@@ -16,7 +16,7 @@ then set the format in your document's front matter:
 format:
   green-vortex-revealjs:
     footer: "Your talk"
-    logo: images/logo.png   # shown on the title slide only, on a white tile
+    logo: images/logo.png   # top left of the title slide only, on a white tile
     vortex: square          # shape behind the title slide
 ```
 
