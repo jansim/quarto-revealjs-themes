@@ -28,25 +28,25 @@ $body-color: $sch-ink !default;
 $link-color: $sch-accent !default;
 
 $font-family-sans-serif: $font-family-serif !default;
-$presentation-font-size-root: 38px !default;
-$presentation-line-height: 1.3 !default;
+$presentation-font-size-root: 35px !default;
+$presentation-line-height: 1.34 !default;
 $presentation-block-margin: 18px !default;
 $presentation-heading-font: $sch-heading-font !default;
 $presentation-heading-font-weight: 400 !default;
 $presentation-heading-line-height: 1.1 !default;
-$presentation-h1-font-size: 80px !default;
-$presentation-h2-font-size: 56px !default;
-$presentation-h3-font-size: 22px !default;
+$presentation-h1-font-size: 58px !default;
+$presentation-h2-font-size: 38px !default;
+$presentation-h3-font-size: 20px !default;
 $presentation-title-slide-text-align: center !default;
 
-$code-block-font-size: 22px !default;
+$code-block-font-size: 21px !default;
 $code-color: $sch-accent !default;
 $code-bg: transparent !default;
 
 /*-- scss:rules --*/
 
 // letter-spaced small caps, used for labels
-@mixin sch-label($size: 22px) {
+@mixin sch-label($size: 20px) {
   font-family: $sch-label-font;
   font-size: $size;
   font-weight: 600;
@@ -70,10 +70,10 @@ $code-bg: transparent !default;
 .reveal .slides > section > section.level2::before {
   content: "\00A7" counter(sch-section);
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 17px;
   padding-bottom: 6px;
   border-bottom: 1.5px solid $sch-rule;
-  @include sch-label(18px);
+  @include sch-label(17px);
   text-align: right;
   color: $sch-muted;
 }
@@ -99,7 +99,7 @@ $code-bg: transparent !default;
 // en-dash bullets
 .reveal ul {
   list-style: "\2013\00A0\00A0";
-  margin: 0 0 $presentation-block-margin 40px;
+  margin: 0 0 $presentation-block-margin 36px;
 
   li {
     margin-bottom: 5px;
@@ -112,7 +112,7 @@ $code-bg: transparent !default;
 }
 
 .reveal ol {
-  margin-left: 48px;
+  margin-left: 44px;
 
   > li::marker {
     color: $sch-accent;
@@ -121,7 +121,7 @@ $code-bg: transparent !default;
 
 .reveal blockquote {
   width: auto;
-  margin: 12px 48px;
+  margin: 14px 46px;
   padding: 0;
   border: none;
   box-shadow: none;
@@ -136,7 +136,7 @@ $code-bg: transparent !default;
 .reveal .slide aside {
   left: 64px;
   bottom: 29px;
-  font-size: 22px;
+  font-size: 20px;
   color: $sch-muted;
 }
 
@@ -298,7 +298,7 @@ $code-bg: transparent !default;
   &::after {
     content: "";
     order: 2;
-    width: 700px;
+    width: 576px;
     border-top: 6px double $sch-ink;
   }
 
@@ -311,29 +311,29 @@ $code-bg: transparent !default;
   .title {
     order: 3;
     margin: 0;
-    font-size: 84px;
-    line-height: 1.05;
+    font-size: 64px;
+    line-height: 1.06;
   }
 
   .subtitle {
     order: 4;
     margin: 0;
     font-family: $sch-heading-font;
-    font-size: 40px;
+    font-size: 37px;
     font-style: italic;
     color: $sch-accent;
   }
 
   .quarto-title-author-name {
     order: 6;
-    @include sch-label(24px);
+    @include sch-label(22px);
     margin-bottom: -18px;
   }
 
   .date {
     order: 7;
     margin: 0;
-    font-size: 30px;
+    font-size: 28px;
     color: $sch-muted;
   }
 
@@ -375,7 +375,7 @@ $code-bg: transparent !default;
       content: "Section " counter(sch-section);
       display: block;
       margin-bottom: 26px;
-      @include sch-label(24px);
+      @include sch-label(22px);
       color: $sch-muted;
     }
   }
