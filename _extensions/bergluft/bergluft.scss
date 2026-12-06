@@ -32,23 +32,23 @@ $body-color: $berg-ink !default;
 $link-color: $berg-alpenglow !default;
 $selection-bg: #EBDCCB !default;
 $selection-color: $berg-ink !default;
-$presentation-font-size-root: 24px !default;
-$presentation-line-height: 1.45 !default;
+$presentation-font-size-root: 36px !default;
+$presentation-line-height: 1.35 !default;
 $presentation-heading-font: $font-family-sans-serif !default;
 $presentation-heading-color: $berg-ink !default;
 $presentation-heading-font-weight: 500 !default;
 $presentation-heading-line-height: 1.1 !default;
 $presentation-heading-letter-spacing: -0.02em !default;
-$presentation-h1-font-size: 64px !default;
-$presentation-h2-font-size: 44px !default;
-$presentation-h3-font-size: 30px !default;
-$presentation-h4-font-size: 24px !default;
-$presentation-block-margin: 16px !default;
+$presentation-h1-font-size: 84px !default;
+$presentation-h2-font-size: 58px !default;
+$presentation-h3-font-size: 42px !default;
+$presentation-h4-font-size: 36px !default;
+$presentation-block-margin: 20px !default;
 $code-color: $berg-ink !default;
 $code-bg: #E8E5DC !default;
 $code-block-bg: $berg-code-bg !default;
 $code-block-border-color: transparent !default;
-$code-block-font-size: 15.5px !default;
+$code-block-font-size: 18px !default;
 $callout-color-note: $berg-lake !default;
 $callout-color-tip: $berg-moss !default;
 $callout-color-warning: $berg-ochre !default;
@@ -107,11 +107,11 @@ $berg-callouts: (
   // ---------------------------------------------------------------- base
 
   .slides section { text-align: left; }
-  .slides > section.slide, .slides > section > section.slide { padding: 64px $pad-x 0; box-sizing: border-box; }
+  .slides > section.slide, .slides > section > section.slide { padding: 48px $pad-x 0; box-sizing: border-box; }
   h1, h2, h3, h4 { text-wrap: balance; }
-  .slides section h2 { margin: 0 0 40px; }
+  .slides section h2 { margin: 0 0 22px; }
   .slides section h3 { margin: 0 0 16px; font-weight: 600; letter-spacing: -0.01em; }
-  p { margin: 0 0 16px; }
+  p { margin: 0 0 20px; }
   strong, b { font-weight: 600; }
   a { color: $berg-alpenglow; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { color: darken($berg-alpenglow, 12%); }
@@ -122,24 +122,24 @@ $berg-callouts: (
   // ---------------------------------------------------------------- lists
 
   .slides section {
-    ul, ol { margin: 0 0 24px; padding: 0; list-style: none; display: block; }
-    ul > li { position: relative; padding-left: 22px; margin: 0 0 16px; line-height: 1.4; }
+    ul, ol { margin: 0 0 20px; padding: 0; list-style: none; display: block; }
+    ul > li { position: relative; padding-left: 30px; margin: 0 0 10px; line-height: 1.3; }
     ul > li::before {
       content: ""; position: absolute; left: 0; top: 0.58em;
-      width: 6px; height: 6px; border-radius: 50%; background: $berg-pine;
+      width: 9px; height: 9px; border-radius: 50%; background: $berg-pine;
     }
-    ul ul, ol ul { margin: 10px 0 0; }
-    ul ul > li, ol ul > li { padding-left: 24px; margin: 0 0 10px; font-size: 20px; color: $berg-ink-soft; }
-    ul ul > li::before, ol ul > li::before { top: 0.7em; width: 10px; height: 1px; border-radius: 0; background: #8A928B; }
+    ul ul, ol ul { margin: 12px 0 0; }
+    ul ul > li, ol ul > li { padding-left: 34px; margin: 0 0 10px; font-size: 0.83em; color: $berg-ink-soft; }
+    ul ul > li::before, ol ul > li::before { top: 0.7em; width: 14px; height: 1.5px; border-radius: 0; background: #8A928B; }
 
     // numbered lists: mono numbers between hairlines, like a route card
     ol { counter-reset: berg-ol; }
     ol > li {
-      counter-increment: berg-ol; position: relative; padding: 12px 0 12px 48px; margin: 0;
-      border-top: 1px solid $berg-rule; line-height: 1.4;
+      counter-increment: berg-ol; position: relative; padding: 5px 0 5px 64px; margin: 0;
+      border-top: 1px solid $berg-rule; line-height: 1.3;
     }
     ol > li:last-child { border-bottom: 1px solid $berg-rule; }
-    ol > li::before { content: counter(berg-ol, decimal-leading-zero); position: absolute; left: 0; top: 17px; @include mono(15px); }
+    ol > li::before { content: counter(berg-ol, decimal-leading-zero); position: absolute; left: 0; top: calc(5px + 0.36em); @include mono(0.62em); line-height: 1; }
     // upcoming fragments stay faintly visible; the current one's number turns alpenglow
     ol > li.fragment { opacity: 0.3; visibility: inherit; transform: none; }
     ol > li.fragment.visible { opacity: 1; }
@@ -155,35 +155,35 @@ $berg-callouts: (
   .slides section figure, .slides section .quarto-figure { margin: 0; }
   .slides section img { border-radius: 2px; }
   figcaption, .figure-caption, .quarto-figure figcaption, caption {
-    font-size: 15px; line-height: 1.45; color: $berg-ink-soft; text-align: left; margin-top: 10px;
+    font-size: 22px; line-height: 1.45; color: $berg-ink-soft; text-align: left; margin-top: 12px;
   }
 
-  table { border-collapse: collapse; font-size: 17px; width: 100%; margin: 0; }
-  table caption { caption-side: bottom; font-size: 14px; }
+  table { border-collapse: collapse; font-size: 26px; width: 100%; margin: 0; }
+  table caption { caption-side: bottom; font-size: 21px; }
   table thead tr { border-top: 1.5px solid $berg-ink; border-bottom: 1px solid $berg-ink; }
-  table th { font-weight: 600; font-size: 15px; padding: 9px 12px 9px 0; border: 0; }
-  table td { padding: 9px 12px 9px 0; border: 0; border-bottom: 1px solid #DEDBD1; }
+  table th { font-weight: 600; font-size: 23px; padding: 12px 16px 12px 0; border: 0; }
+  table td { padding: 12px 16px 12px 0; border: 0; border-bottom: 1px solid #DEDBD1; }
   table tbody tr:last-child td { border-bottom: 1.5px solid $berg-ink; }
   table tbody tr:nth-child(odd) { background: none; }
   table th:last-child, table td:last-child { padding-right: 0; }
 
   .slides section blockquote {
-    width: auto; margin: 0 0 24px; padding: 4px 0 4px 24px; border-left: 2px solid $berg-pine;
-    background: none; box-shadow: none; font-style: normal; color: $berg-ink-soft;
+    width: auto; margin: 0 0 20px; padding: 2px 0 2px 28px; border-left: 3px solid $berg-pine;
+    background: none; box-shadow: none; font-style: normal; color: $berg-ink-soft; font-size: 0.94em;
   }
 
   // footnotes and asides: Quarto gathers both in an <aside> at the foot of the slide
   .slides section > aside {
     position: absolute; left: $pad-x; right: $pad-x; top: auto; bottom: 64px; width: auto; margin: 0;
     display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-end; gap: 40px;
-    font-size: 14px;
-    > div { max-width: 320px; font-style: italic; color: $berg-muted; text-align: right; }
+    font-size: 21px;
+    > div { max-width: 400px; font-style: italic; color: $berg-muted; text-align: right; }
     p { margin: 0; }
-    ol.aside-footnotes { max-width: 440px; margin: 0; padding: 8px 0 0; border-top: 1px solid $berg-rule; font-size: 13px; color: $berg-muted; }
-    ol.aside-footnotes > li { padding: 0; border: 0 !important; font-size: 13px; line-height: 1.45; }
+    ol.aside-footnotes { max-width: 520px; margin: 0; padding: 8px 0 0; border-top: 1px solid $berg-rule; font-size: 19px; color: $berg-muted; }
+    ol.aside-footnotes > li { padding: 0; border: 0 !important; font-size: 19px; line-height: 1.45; }
     ol.aside-footnotes > li::before {
       content: counter(berg-ol); position: static; margin-right: 6px;
-      font-family: $font-family-sans-serif; font-size: 10px; vertical-align: super; color: $berg-alpenglow;
+      font-family: $font-family-sans-serif; font-size: 14px; vertical-align: super; color: $berg-alpenglow;
     }
     ol.aside-footnotes > li p { display: inline; }
   }
@@ -194,8 +194,8 @@ $berg-callouts: (
   div.sourceCode { background: $berg-code-bg; border: 0; border-radius: 4px; margin: 0 0 16px; }
   div.sourceCode pre, pre.sourceCode { background: none; margin: 0; box-shadow: none; width: 100% !important; }
   pre code, div.sourceCode pre code {
-    font-family: $font-family-monospace; font-size: 15.5px; line-height: 1.8;
-    padding: 16px 20px; max-height: 460px; background: none; color: $berg-ink;
+    font-family: $font-family-monospace; font-size: 18px; line-height: 1.7;
+    padding: 14px 16px; max-height: 460px; background: none; color: $berg-ink;
   }
   pre.numberSource code > span { left: 0; }
   pre.numberSource code > span > a:first-child::before { color: $berg-muted; left: -0.5em; }
@@ -204,7 +204,7 @@ $berg-callouts: (
   div.sourceCode pre code { display: block; width: max-content; min-width: 100%; box-sizing: border-box; }
   div.sourceCode pre code > span { display: inline-block; min-width: 100%; }
   .code-with-filename .code-with-filename-file { background: none; border: 0; padding: 0 0 8px; margin: 0; }
-  .code-with-filename .code-with-filename-file pre { background: none; padding: 0; @include mono; }
+  .code-with-filename .code-with-filename-file pre { background: none; padding: 0; @include mono(18px); }
   .code-with-filename .code-with-filename-file pre strong { font-weight: 400; }
   .code-copy-button { color: $berg-muted; }
 
@@ -223,18 +223,18 @@ $berg-callouts: (
   div.callout {
     border: 0 !important; border-top: 2px solid var(--berg-callout-color) !important; border-radius: 0 !important;
     background: none !important; box-shadow: none !important;
-    margin: 0 0 24px; padding: 14px 0 0 !important; font-size: 17px; line-height: 1.5;
+    margin: 0 0 24px; padding: 16px 0 0 !important; font-size: 26px; line-height: 1.45;
 
-    .callout-body { display: flex; flex-direction: column; gap: 8px; padding: 0 !important; }
+    .callout-body { display: flex; flex-direction: column; gap: 10px; padding: 0 !important; }
     .callout-title, .callout-header {
-      display: flex; align-items: center; gap: 8px; padding: 0 !important; margin: 0 !important;
+      display: flex; align-items: center; gap: 10px; padding: 0 !important; margin: 0 !important;
       background: none !important; border: 0 !important;
-      color: var(--berg-callout-color); font-size: 17px; font-weight: 600;
+      color: var(--berg-callout-color); font-size: 26px; font-weight: 600;
     }
     .callout-title p, .callout-title strong { margin: 0; font-weight: 600; color: var(--berg-callout-color); }
     .callout-icon-container { display: flex; margin: 0 !important; padding: 0 !important; }
     .callout-icon::before {
-      content: "" !important; display: block; width: 18px; height: 18px;
+      content: "" !important; display: block; width: 26px; height: 26px;
       background-color: var(--berg-callout-color) !important; background-image: none !important;
       -webkit-mask: var(--berg-callout-icon) center / contain no-repeat;
       mask: var(--berg-callout-icon) center / contain no-repeat;
@@ -269,17 +269,17 @@ $berg-callouts: (
   // ---------------------------------------------------------------- title slide
 
   .slides section.bergluft-title { top: 0 !important; height: 700px; padding: 0; }
-  .bergluft-title-block { position: absolute; left: $pad-x; bottom: 96px; width: 620px; text-align: left; }
-  .bergluft-title .title { margin: 0 0 22px; font-size: 68px; font-weight: 500; line-height: 1.02; letter-spacing: -0.025em; color: $berg-ink; }
-  .bergluft-title .subtitle { margin: 0; font-size: 24px; line-height: 1.4; color: $berg-ink-soft; }
+  .bergluft-title-block { position: absolute; left: $pad-x; bottom: 96px; width: 760px; text-align: left; }
+  .bergluft-title .title { margin: 0 0 24px; font-size: 88px; font-weight: 500; line-height: 1.02; letter-spacing: -0.025em; color: $berg-ink; }
+  .bergluft-title .subtitle { margin: 0; font-size: 34px; line-height: 1.4; color: $berg-ink-soft; }
   .bergluft-title .bergluft-eyebrow { display: none; }
   .bergluft-meta {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px;
-    margin-top: 40px; padding-top: 18px; border-top: 1px solid $berg-rule; font-size: 17px; color: $berg-ink;
+    margin-top: 40px; padding-top: 20px; border-top: 1px solid $berg-rule; font-size: 25px; color: $berg-ink;
   }
   .bergluft-meta a { color: inherit; }
   .bergluft-affiliation { color: $berg-muted; }
-  .bergluft-date { @include mono(15px); }
+  .bergluft-date { @include mono(22px); }
 
   // landscape variant: centred, the date (and `venue`) as an eyebrow
   .bergluft-title[data-bergluft-title="landscape"] {
@@ -287,10 +287,10 @@ $berg-callouts: (
       left: 0; right: 0; top: 163px; bottom: auto; width: auto;
       display: flex; flex-direction: column; align-items: center; text-align: center;
     }
-    .bergluft-eyebrow { display: block; margin: 0 0 18px; @include mono(13px); letter-spacing: 0.12em; text-transform: uppercase; }
-    .title { max-width: 760px; margin: 0 0 18px; font-size: 64px; line-height: 1.04; }
-    .subtitle { margin: 0 0 12px; font-size: 21px; }
-    .bergluft-meta { justify-content: center; gap: 0; margin: 0; padding: 0; border: 0; font-size: 21px; color: $berg-ink-soft; }
+    .bergluft-eyebrow { display: block; margin: 0 0 18px; @include mono(18px); letter-spacing: 0.12em; text-transform: uppercase; }
+    .title { max-width: 860px; margin: 0 0 18px; font-size: 84px; line-height: 1.04; }
+    .subtitle { margin: 0 0 14px; font-size: 30px; }
+    .bergluft-meta { justify-content: center; gap: 0; margin: 0; padding: 0; border: 0; font-size: 30px; color: $berg-ink-soft; }
     .bergluft-meta > span + span::before { content: "\00a0·\00a0"; }
     .bergluft-affiliation { color: $berg-ink-soft; }
     .bergluft-date { display: none; }
@@ -301,19 +301,19 @@ $berg-callouts: (
   .slides section.bergluft-section {
     top: 0 !important; height: 700px; padding: 0 $pad-x 104px !important; color: $berg-night-text;
     &[style*="display: block"] { display: flex !important; flex-direction: column; justify-content: flex-end; }
-    h1 { max-width: 700px; margin: 0 0 18px; font-size: 64px; line-height: 1.04; letter-spacing: -0.025em; color: $berg-night-text; }
+    h1 { max-width: 840px; margin: 0 0 20px; font-size: 84px; line-height: 1.04; letter-spacing: -0.025em; color: $berg-night-text; }
     h1::before {
       content: var(--berg-section, ""); display: block; margin-bottom: 18px;
-      @include mono(14px, $berg-night-muted); font-weight: 400; letter-spacing: 0.1em;
+      @include mono(20px, $berg-night-muted); font-weight: 400; letter-spacing: 0.1em;
     }
-    p { max-width: 520px; margin: 0; font-size: 21px; line-height: 1.45; color: #B8C2BB; }
+    p { max-width: 720px; margin: 0; font-size: 30px; line-height: 1.4; color: #B8C2BB; }
     a { color: #E2A07F; }
   }
 
   .slides section.bergluft-summit {
     padding-top: 80px !important; color: $berg-night-text;
-    h2 { margin: 0 0 16px; font-size: 72px; line-height: 1; letter-spacing: -0.03em; color: $berg-night-text; }
-    p { font-size: 21px; color: #B8C2BB; }
+    h2 { margin: 0 0 20px; font-size: 96px; line-height: 1; letter-spacing: -0.03em; color: $berg-night-text; }
+    p { font-size: 30px; color: #B8C2BB; }
     a { color: $berg-night-text; text-underline-offset: 4px; }
     a:hover { color: #E2A07F; }
   }
@@ -329,7 +329,7 @@ $berg-callouts: (
   // [label]{.sticker}: a small tag, cut from the trail-sign yellow
   span.sticker {
     display: inline-block; padding: 0.5em 0.9em; background: $berg-sign;
-    @include mono(13px, #141414); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    @include mono(18px, #141414); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
     filter: drop-shadow(0 1px 1px $sign-shadow);
   }
 
@@ -414,7 +414,7 @@ $berg-callouts: (
     }
     h1 .bigsign-time { flex: none; font-size: 32px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
     h1 .bigsign-time::before { width: 20px; height: 20px; margin: 0 12px 4px 0; }
-    > p { margin-left: 188px; max-width: 560px; font-size: 21px; line-height: 1.45; color: $berg-ink-soft; }
+    > p { margin-left: 188px; max-width: 700px; font-size: 30px; line-height: 1.45; color: $berg-ink-soft; }
   }
   .slides section:has(> .signpost.full), .slides section.bergluft-bigsign { height: 700px; overflow: hidden; }
 
@@ -425,12 +425,12 @@ $berg-callouts: (
     filter: drop-shadow(0 1px 1px rgba(30, 38, 33, 0.12)) drop-shadow(0 12px 14px rgba(30, 38, 33, 0.16));
   }
   .fieldnote {
-    position: relative; padding: 26px 32px 34px; font-size: 21px; line-height: 32px;
-    background: #FFFEF9 repeating-linear-gradient(180deg, transparent 0 31px, #E3E6E4 31px 32px) 0 70px;
+    position: relative; padding: 28px 36px 38px; font-size: 30px; line-height: 44px;
+    background: #FFFEF9 repeating-linear-gradient(180deg, transparent 0 43px, #E3E6E4 43px 44px) 0 90px;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
     &::before {
       content: attr(data-label); display: block; margin-bottom: 14px;
-      @include mono; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase;
+      @include mono(17px); line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase;
     }
     // the folded corner
     &::after {

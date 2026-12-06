@@ -26,29 +26,29 @@ $body-bg: $nct-night !default;
 $body-color: $nct-moon !default;
 $link-color: $nct-moon !default;
 
-$presentation-font-size-root: 24px !default;
-$presentation-line-height: 1.45 !default;
-$presentation-block-margin: 18px !default;
+$presentation-font-size-root: 36px !default;
+$presentation-line-height: 1.35 !default;
+$presentation-block-margin: 20px !default;
 $presentation-heading-font: $nct-serif !default;
 $presentation-heading-font-weight: 400 !default;
 $presentation-heading-letter-spacing: -0.01em !default;
 $presentation-heading-line-height: 1 !default;
-$presentation-h1-font-size: 104px !default;
-$presentation-h2-font-size: 58px !default;
-$presentation-h3-font-size: 15px !default;
+$presentation-h1-font-size: 124px !default;
+$presentation-h2-font-size: 74px !default;
+$presentation-h3-font-size: 22px !default;
 $presentation-title-slide-text-align: left !default;
 
-$code-block-font-size: 17px !default;
+$code-block-font-size: 20px !default;
 $code-color: $nct-glow !default;
 $code-bg: transparent !default;
 /*-- scss:rules --*/
 
 // small label with a glowing dot in front
 @mixin nct-dot-label {
-  padding-left: 22px;
-  background: radial-gradient(circle at 4px 50%, $nct-glow 4px, transparent 4.5px) no-repeat;
+  padding-left: 28px;
+  background: radial-gradient(circle at 5px 50%, $nct-glow 5px, transparent 5.5px) no-repeat;
   font-family: $font-family-sans-serif;
-  font-size: 18px;
+  font-size: 24px;
   font-style: normal;
   letter-spacing: 0;
   line-height: 1.4;
@@ -85,12 +85,12 @@ $code-bg: transparent !default;
   section#title-slide {
     box-sizing: border-box;
     height: 100%;
-    padding: 56px 64px;
+    padding: 46px 64px;
   }
 }
 
 .reveal h2 {
-  margin-bottom: 32px;
+  margin-bottom: 22px;
 }
 
 // italics in headings carry the accent
@@ -125,7 +125,7 @@ $code-bg: transparent !default;
   > li {
     list-style: none;
     position: relative;
-    padding: 10px 0 10px 44px;
+    padding: 5px 0 5px 52px;
     border-top: 1.5px solid $nct-rule;
 
     &:last-child {
@@ -139,15 +139,16 @@ $code-bg: transparent !default;
   content: "";
   position: absolute;
   left: 4px;
-  top: calc(10px + 0.6em);
-  width: 8px;
-  height: 8px;
+  top: calc(5px + 0.52em);
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: $nct-glow;
 }
 
 .reveal ol > li {
   counter-increment: nct-item;
+  padding-left: 64px;
 
   &::before {
     content: counter(nct-item, decimal-leading-zero);
@@ -159,38 +160,40 @@ $code-bg: transparent !default;
 
 // nested lists: quiet, indented, no rules
 .reveal li :is(ul, ol) {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: $nct-mist;
 
   > li,
   > li:last-child {
     border: none;
-    padding: 2px 0 2px 24px;
+    padding: 2px 0 2px 32px;
   }
 
   > li::before {
     background: $nct-mist;
-    width: 6px;
-    height: 6px;
-    top: calc(2px + 0.6em);
+    width: 8px;
+    height: 8px;
+    top: calc(2px + 0.55em);
   }
 }
 
 .reveal blockquote {
-  margin: 26px 0;
+  position: relative;
+  margin: 18px 0;
   padding: 0;
   border: none;
   box-shadow: none;
   font-family: $nct-serif;
-  font-size: 34px;
-  line-height: 1.15;
+  font-size: 42px;
+  line-height: 1.1;
 
-  // a big glowing opening quote mark
+  // a big glowing opening quote mark, hung in the margin
   &::before {
     content: "\201C";
-    display: block;
-    height: 32px;
-    font-size: 80px;
+    position: absolute;
+    left: -46px;
+    top: 0.12em;
+    font-size: 96px;
     line-height: 0.8;
     color: $nct-glow;
   }
@@ -203,7 +206,7 @@ $code-bg: transparent !default;
 .reveal .slide aside {
   left: 64px;
   bottom: 40px;
-  font-size: 15px;
+  font-size: 22px;
   color: $nct-dim;
 }
 
@@ -240,7 +243,7 @@ $code-bg: transparent !default;
   width: 100%;
   margin: 0 0 28px;
   border-collapse: collapse;
-  font-size: 22px;
+  font-size: 30px;
   font-variant-numeric: tabular-nums;
 
   th,
@@ -251,7 +254,7 @@ $code-bg: transparent !default;
   }
 
   thead th {
-    font-size: 16px;
+    font-size: 22px;
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -267,7 +270,7 @@ $code-bg: transparent !default;
   border: none;
   border-radius: 0;
   background: $nct-raised;
-  font-size: 20px;
+  font-size: 0.75em;
   color: $nct-soft;
 
   // title and content sit on one line
@@ -322,8 +325,8 @@ $code-bg: transparent !default;
 .reveal .sticker {
   @include nct-dot-label;
   display: inline-block;
-  padding: 6px 18px 6px 36px;
-  background-position: 14px 50%;
+  padding: 6px 20px 6px 42px;
+  background-position: 16px 50%;
   border: 1.5px solid $nct-rule;
   border-radius: 999px;
 }
@@ -351,9 +354,9 @@ $code-bg: transparent !default;
     grid-row: 2;
     grid-column: 1 / -1;
     align-self: center;
-    max-width: 820px;
+    max-width: 900px;
     margin: 0;
-    font-size: 112px;
+    font-size: 130px;
     line-height: 0.9;
     letter-spacing: -0.02em;
   }
@@ -388,7 +391,7 @@ $code-bg: transparent !default;
   .quarto-title-affiliation,
   .date {
     margin: 0;
-    font-size: 18px;
+    font-size: 26px;
     color: $nct-mist;
   }
 

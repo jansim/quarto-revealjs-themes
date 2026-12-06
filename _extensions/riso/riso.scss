@@ -29,7 +29,7 @@ $font-family-monospace: "Space Mono", "SFMono-Regular", Menlo, monospace !defaul
 $riso-heading-font: "Bricolage Grotesque", "Instrument Sans", sans-serif !default;
 
 // slide padding
-$riso-pad-y: 46px !default;
+$riso-pad-y: 40px !default;
 $riso-pad-x: 56px !default;
 
 // reveal / quarto variables
@@ -39,19 +39,19 @@ $link-color: $riso-ink !default;
 $selection-bg: $riso-pink !default;
 $selection-color: $riso-paper !default;
 
-$presentation-font-size-root: 23px !default;
-$presentation-line-height: 1.4 !default;
-$presentation-block-margin: 16px !default;
+$presentation-font-size-root: 36px !default;
+$presentation-line-height: 1.3 !default;
+$presentation-block-margin: 20px !default;
 $presentation-heading-font: $riso-heading-font !default;
 $presentation-heading-font-weight: 800 !default;
 $presentation-heading-letter-spacing: -0.02em !default;
 $presentation-heading-line-height: 1.05 !default;
-$presentation-h1-font-size: 66px !default;
-$presentation-h2-font-size: 46px !default;
-$presentation-h3-font-size: 18px !default;
+$presentation-h1-font-size: 84px !default;
+$presentation-h2-font-size: 58px !default;
+$presentation-h3-font-size: 24px !default;
 $presentation-title-slide-text-align: left !default;
 
-$code-block-font-size: 17px !default;
+$code-block-font-size: 19px !default;
 $code-color: $riso-ink !default;
 $code-bg: $riso-pink-light !default;
 
@@ -83,7 +83,7 @@ $tabset-border-color: $riso-ink !default;
   font-family: $font-family-monospace;
   font-weight: 700;
   font-style: normal;
-  font-size: 18px;
+  font-size: 24px;
   line-height: 1.4;
   background: $riso-ink;
   color: $riso-paper;
@@ -107,7 +107,7 @@ $tabset-border-color: $riso-ink !default;
   width: fit-content;
   max-width: 100%;
   @include riso-marker;
-  margin: 0 0 30px;
+  margin: 0 0 20px;
 }
 
 .reveal h3 {
@@ -120,7 +120,7 @@ $tabset-border-color: $riso-ink !default;
 // ---- text -------------------------------------------------------------------
 
 .reveal p {
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .reveal a {
@@ -144,23 +144,23 @@ $tabset-border-color: $riso-ink !default;
 .reveal ul ul {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 10px;
   list-style: none;
   padding: 0;
   margin: 0 0 $presentation-block-margin 0;
-  line-height: 1.4;
+  line-height: 1.3;
 
   > li {
     position: relative;
-    padding-left: 33px;
+    padding-left: 44px;
 
     &::before {
       content: "";
       position: absolute;
-      left: 4px;
-      top: 0.45em;
-      width: 15px;
-      height: 15px;
+      left: 5px;
+      top: 0.4em;
+      width: 18px;
+      height: 18px;
       background: $riso-pink;
       transform: rotate(45deg);
     }
@@ -168,24 +168,24 @@ $tabset-border-color: $riso-ink !default;
 }
 
 .reveal ul ul {
-  margin: 18px 0 0;
+  margin: 10px 0 0;
 
   > li::before {
     background: transparent;
     border: 3px solid $riso-pink;
     box-sizing: border-box;
-    width: 11px;
-    height: 11px;
-    left: 6px;
+    width: 14px;
+    height: 14px;
+    left: 7px;
   }
 }
 
 .reveal ol {
-  margin-left: 33px;
+  margin-left: 64px;
 
   > li {
     padding-left: 4px;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
 
   > li::marker {
@@ -197,8 +197,8 @@ $tabset-border-color: $riso-ink !default;
 
 .reveal blockquote {
   width: auto;
-  margin: 23px 0;
-  padding: 16px 23px;
+  margin: 16px 0;
+  padding: 10px 22px;
   font-style: normal;
   color: $riso-ink;
   background: $riso-pink-light;
@@ -217,7 +217,7 @@ $tabset-border-color: $riso-ink !default;
   left: $riso-pad-x;
   bottom: $riso-pad-y;
   font-family: $font-family-monospace;
-  font-size: 16px;
+  font-size: 22px;
   color: $riso-ink;
 }
 
@@ -280,7 +280,7 @@ $tabset-border-color: $riso-ink !default;
   width: 100%;
   margin: 0 0 26px;
   border-collapse: collapse;
-  font-size: 21px;
+  font-size: 0.8em;
   font-variant-numeric: tabular-nums;
 
   thead th {
@@ -288,7 +288,7 @@ $tabset-border-color: $riso-ink !default;
     color: $riso-paper;
     font-family: $riso-heading-font;
     font-weight: 800;
-    font-size: 20px;
+    font-size: 26px;
     border-bottom: none;
     padding: 11px 16px;
   }
@@ -308,7 +308,7 @@ $tabset-border-color: $riso-ink !default;
 
   caption {
     font-family: $font-family-monospace;
-    font-size: 16px;
+    font-size: 22px;
     text-align: left;
   }
 }
@@ -324,7 +324,7 @@ $tabset-border-color: $riso-ink !default;
   border-radius: 0;
   background: $riso-pink-light;
   transform: rotate(-1deg);
-  font-size: 20px;
+  font-size: 0.75em;
   line-height: 1.4;
 
   &.callout-note,
@@ -359,7 +359,7 @@ $tabset-border-color: $riso-ink !default;
     strong {
       font-family: $riso-heading-font;
       font-weight: 800;
-      font-size: 23px;
+      font-size: 30px;
       color: $riso-ink;
     }
   }
@@ -471,9 +471,9 @@ $tabset-border-color: $riso-ink !default;
   .title {
     grid-row: 2;
     grid-column: 1 / -1;
-    max-width: 600px;
+    max-width: 760px;
     margin: 0;
-    font-size: 82px;
+    font-size: 104px;
     line-height: 0.9;
     letter-spacing: -0.03em;
     text-shadow: 6px 4px 0 $riso-pink;
@@ -498,7 +498,7 @@ $tabset-border-color: $riso-ink !default;
   .quarto-title-author-name,
   .quarto-title-affiliation,
   .date {
-    font-size: 21px;
+    font-size: 28px;
     font-weight: 600;
     margin: 0;
   }
@@ -550,7 +550,7 @@ $tabset-border-color: $riso-ink !default;
     left: $riso-pad-x + 4px;
     bottom: $riso-pad-y + 72px;
     margin: 0;
-    font-size: 66px;
+    font-size: 84px;
     line-height: 1;
     letter-spacing: -0.02em;
     background: $riso-paper;

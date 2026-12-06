@@ -24,28 +24,28 @@ $body-bg: $bp-paper !default;
 $body-color: $bp-line !default;
 $link-color: $bp-yellow !default;
 
-$presentation-font-size-root: 22px !default;
-$presentation-line-height: 1.4 !default;
-$presentation-block-margin: 16px !default;
+$presentation-font-size-root: 36px !default;
+$presentation-line-height: 1.35 !default;
+$presentation-block-margin: 20px !default;
 $presentation-heading-font: $bp-heading-font !default;
 $presentation-heading-font-weight: 700 !default;
 $presentation-heading-letter-spacing: 0.06em !default;
 $presentation-heading-line-height: 1 !default;
 $presentation-heading-text-transform: uppercase !default;
-$presentation-h1-font-size: 74px !default;
-$presentation-h2-font-size: 51px !default;
-$presentation-h3-font-size: 21px !default;
+$presentation-h1-font-size: 88px !default;
+$presentation-h2-font-size: 64px !default;
+$presentation-h3-font-size: 28px !default;
 $presentation-title-slide-text-align: left !default;
 
 $code-block-bg: transparent !default;
-$code-block-font-size: 15px !default;
+$code-block-font-size: 17px !default;
 $code-color: $bp-yellow !default;
 $code-bg: transparent !default;
 
 /*-- scss:rules --*/
 
 // small condensed caps, used for labels
-@mixin bp-label($size: 19px) {
+@mixin bp-label($size: 28px) {
   font-family: $bp-heading-font;
   font-size: $size;
   font-weight: 600;
@@ -70,12 +70,12 @@ $code-bg: transparent !default;
   section#title-slide {
     box-sizing: border-box;
     height: 100%;
-    padding: 46px 52px;
+    padding: 40px 52px;
   }
 }
 
 .reveal h2 {
-  margin-bottom: 32px;
+  margin-bottom: 22px;
 }
 
 .reveal h3 {
@@ -103,8 +103,8 @@ $code-bg: transparent !default;
   li {
     list-style: none;
     position: relative;
-    padding-left: 32px;
-    margin-bottom: 14px;
+    padding-left: 40px;
+    margin-bottom: 8px;
 
     &::before {
       content: "+";
@@ -116,7 +116,7 @@ $code-bg: transparent !default;
   }
 
   ul {
-    margin: 14px 0 0;
+    margin: 10px 0 0;
 
     li::before {
       content: "\2013";
@@ -125,7 +125,7 @@ $code-bg: transparent !default;
 }
 
 .reveal ol {
-  margin-left: 32px;
+  margin-left: 56px;
 
   > li::marker {
     font-family: $font-family-monospace;
@@ -135,8 +135,8 @@ $code-bg: transparent !default;
 }
 
 .reveal blockquote {
-  margin: 24px 0;
-  padding: 16px 22px;
+  margin: 18px 0;
+  padding: 10px 20px;
   border: 1.5px dashed $bp-line;
   background: $bp-code-bg;
   color: $bp-mist;
@@ -150,7 +150,7 @@ $code-bg: transparent !default;
   left: 52px;
   bottom: 46px;
   font-family: $font-family-monospace;
-  font-size: 14px;
+  font-size: 20px;
   text-transform: uppercase;
   color: $bp-mist;
 }
@@ -177,9 +177,9 @@ $code-bg: transparent !default;
 
   &::before {
     content: "Detail " counter(bp-detail, upper-alpha);
-    @include bp-label;
+    @include bp-label(22px);
     position: absolute;
-    top: -14px;
+    top: -16px;
     left: 16px;
     padding: 0 10px;
     line-height: 1.4;
@@ -203,7 +203,7 @@ $code-bg: transparent !default;
   width: 100%;
   margin: 0 0 26px;
   border-collapse: collapse;
-  font-size: 21px;
+  font-size: 0.8em;
   font-variant-numeric: tabular-nums;
   background: rgba(4, 20, 56, 0.35);
 
@@ -214,7 +214,7 @@ $code-bg: transparent !default;
   }
 
   th {
-    @include bp-label(21px);
+    @include bp-label(26px);
     color: $bp-yellow;
   }
 }
@@ -227,7 +227,7 @@ $code-bg: transparent !default;
   margin: 0 0 20px;
   border: none;
   background: transparent;
-  font-size: 21px;
+  font-size: 0.75em;
 
   &.callout-tip {
     --bp-callout: #{$bp-mint};
@@ -257,7 +257,7 @@ $code-bg: transparent !default;
     }
 
     strong {
-      @include bp-label;
+      @include bp-label(24px);
       font-weight: 700;
       padding: 2px 12px;
       background: var(--bp-callout);
@@ -292,7 +292,7 @@ $code-bg: transparent !default;
 }
 
 .reveal .sticker {
-  @include bp-label;
+  @include bp-label(24px);
   display: inline-block;
   font-weight: 700;
   padding: 3px 13px;
@@ -307,7 +307,7 @@ $code-bg: transparent !default;
   &.present {
     display: grid !important;
   }
-  grid-template-columns: 1fr 264px 264px;
+  grid-template-columns: 1fr 300px 300px;
   // title and subtitle centred in the space above the title block, which
   // takes as many rows below as there are authors
   grid-template-rows: 1fr auto auto 1fr;
@@ -320,9 +320,9 @@ $code-bg: transparent !default;
 
   .title {
     grid-area: 2 / 1 / 3 / -1;
-    max-width: 800px;
-    margin: 0 0 16px;
-    font-size: 92px;
+    max-width: 900px;
+    margin: 0 0 18px;
+    font-size: 110px;
     line-height: 0.92;
     letter-spacing: 0.01em;
   }
@@ -337,7 +337,7 @@ $code-bg: transparent !default;
     min-width: max-content;
     margin: 0;
     font-family: $font-family-monospace;
-    font-size: 15px;
+    font-size: 20px;
     text-transform: uppercase;
     color: $bp-yellow;
 
@@ -371,11 +371,11 @@ $code-bg: transparent !default;
     padding: 7px 13px;
     border: 2px solid $bp-line;
     background: rgba($bp-deep, 0.7);
-    font-size: 18px;
+    font-size: 24px;
     line-height: 1.3;
 
     &::before {
-      @include bp-label(14px);
+      @include bp-label(18px);
       opacity: 0.75;
     }
   }
@@ -384,7 +384,7 @@ $code-bg: transparent !default;
   // the date fills the right of the last row
   .quarto-title-author-name {
     grid-column: 2 / 4;
-    @include bp-label(22px);
+    @include bp-label(30px);
     letter-spacing: 0.06em;
 
     &::before {
@@ -468,7 +468,7 @@ $code-bg: transparent !default;
     &::after {
       content: "Section " counter(bp-section, decimal-leading-zero);
       order: -1;
-      @include bp-label(22px);
+      @include bp-label(28px);
       color: $bp-yellow;
     }
   }

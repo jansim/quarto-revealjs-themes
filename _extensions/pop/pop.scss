@@ -27,20 +27,20 @@ $body-bg: $pop-white !default;
 $body-color: $pop-black !default;
 $link-color: $pop-black !default;
 
-$presentation-font-size-root: 22px !default;
-$presentation-line-height: 1.4 !default;
-$presentation-block-margin: 18px !default;
+$presentation-font-size-root: 36px !default;
+$presentation-line-height: 1.3 !default;
+$presentation-block-margin: 20px !default;
 $presentation-heading-font: $pop-heading-font !default;
 $presentation-heading-font-weight: 400 !default;
 $presentation-heading-letter-spacing: -0.01em !default;
 $presentation-heading-line-height: 1.05 !default;
 $presentation-heading-text-transform: uppercase !default;
-$presentation-h1-font-size: 45px !default;
-$presentation-h2-font-size: 38px !default;
-$presentation-h3-font-size: 19px !default;
+$presentation-h1-font-size: 64px !default;
+$presentation-h2-font-size: 52px !default;
+$presentation-h3-font-size: 28px !default;
 $presentation-title-slide-text-align: left !default;
 
-$code-block-font-size: 18px !default;
+$code-block-font-size: 20px !default;
 $code-color: $pop-yellow !default;
 $code-bg: $pop-black !default;
 
@@ -60,7 +60,7 @@ $code-bg: $pop-black !default;
   section#title-slide {
     box-sizing: border-box;
     height: 100%;
-    padding: 40px 50px;
+    padding: 36px 50px;
   }
 }
 
@@ -83,8 +83,8 @@ $code-bg: $pop-black !default;
   width: fit-content;
   max-width: 100%;
   box-sizing: border-box;
-  margin-bottom: 29px;
-  padding: 8px 19px;
+  margin-bottom: 20px;
+  padding: 6px 19px;
   background: $pop-yellow;
   border: $pop-line solid $pop-black;
 }
@@ -123,23 +123,23 @@ $code-bg: $pop-black !default;
   li {
     list-style: none;
     position: relative;
-    padding-left: 32px;
-    margin-bottom: 16px;
+    padding-left: 44px;
+    margin-bottom: 10px;
 
     &::before {
       content: "";
       position: absolute;
       left: 3px;
-      top: 0.4em;
-      width: 13px;
-      height: 13px;
+      top: 0.36em;
+      width: 17px;
+      height: 17px;
       background: $pop-blue;
       outline: 3px solid $pop-black;
     }
   }
 
   ul {
-    margin: 16px 0 0;
+    margin: 10px 0 0;
 
     li::before {
       background: $pop-yellow;
@@ -148,11 +148,11 @@ $code-bg: $pop-black !default;
 }
 
 .reveal ol {
-  margin-left: 32px;
+  margin-left: 44px;
   font-weight: 600;
 
   > li {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   > li::marker {
@@ -163,8 +163,8 @@ $code-bg: $pop-black !default;
 
 .reveal blockquote {
   @include pop-box($pop-cream);
-  margin: 22px 10px 26px 0;
-  padding: 16px 22px;
+  margin: 16px 10px 20px 0;
+  padding: 10px 20px;
   font-style: normal;
   font-weight: 600;
 
@@ -177,7 +177,7 @@ $code-bg: $pop-black !default;
   left: 50px;
   bottom: 40px;
   font-family: $font-family-monospace;
-  font-size: 16px;
+  font-size: 22px;
   color: $pop-black;
 }
 
@@ -215,7 +215,7 @@ $code-bg: $pop-black !default;
   width: 100%;
   margin: 0 0 26px;
   border-collapse: collapse;
-  font-size: 21px;
+  font-size: 0.8em;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 
@@ -230,7 +230,7 @@ $code-bg: $pop-black !default;
     background: $pop-yellow;
     font-family: $pop-heading-font;
     font-weight: 400;
-    font-size: 18px;
+    font-size: 24px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -244,7 +244,7 @@ $code-bg: $pop-black !default;
   margin: 0 10px 20px 0;
   border-radius: 0;
   color: $pop-white;
-  font-size: 21px;
+  font-size: 0.75em;
   font-weight: 600;
 
   --pop-callout: #{$pop-blue};
@@ -279,7 +279,7 @@ $code-bg: $pop-black !default;
       border: 3px solid $pop-black;
       font-family: $pop-heading-font;
       font-weight: 400;
-      font-size: 18px;
+      font-size: 22px;
       text-transform: uppercase;
       color: $pop-black;
     }
@@ -317,7 +317,7 @@ $code-bg: $pop-black !default;
   display: inline-block;
   padding: 10px 18px;
   font-family: $pop-heading-font;
-  font-size: 22px;
+  font-size: 28px;
   font-style: normal;
   line-height: 1.1;
   text-transform: uppercase;
@@ -340,9 +340,9 @@ $code-bg: $pop-black !default;
 
   .title {
     grid-area: 2 / 1 / 3 / -1;
-    max-width: 760px;
+    max-width: 900px;
     margin: 0;
-    font-size: 80px;
+    font-size: 104px;
     line-height: 0.95;
     letter-spacing: -0.02em;
   }
@@ -351,7 +351,7 @@ $code-bg: $pop-black !default;
     grid-area: 3 / 1 / 4 / -1;
     justify-self: end;
     margin: 8px 0 0;
-    font-size: 26px;
+    font-size: 32px;
   }
 
   // name and affiliation chips wrap onto more rows; the date sits after them
@@ -391,7 +391,7 @@ $code-bg: $pop-black !default;
     padding: 6px 19px;
     background: $pop-white;
     border: $pop-line solid $pop-black;
-    font-size: 21px;
+    font-size: 28px;
     font-weight: 700;
   }
 }
