@@ -448,7 +448,10 @@ $code-bg: transparent !default;
       content: counter(bp-section, upper-alpha);
       width: auto;
       height: 48px;
-      padding-right: calc(100% - 48px);
+      // stop short of the letter-spacing trailing the title's last letter
+      $trail: $presentation-heading-letter-spacing / 1em * $presentation-h1-font-size;
+      margin-right: $trail;
+      padding-right: calc(100% - 48px - #{$trail});
       // a 49.5px line box centres the capital's ink (not the font's em box)
       // in the circle; h1's letter-spacing would push it off-centre sideways
       font: 19px/49.5px $font-family-monospace;
@@ -457,7 +460,9 @@ $code-bg: transparent !default;
       color: $bp-yellow;
       background:
         radial-gradient(circle at 24px 50%, transparent 21.5px, $bp-yellow 22px 24px, transparent 24.5px),
-        linear-gradient($bp-yellow, $bp-yellow) 48px 50% / calc(100% - 48px) 1.5px no-repeat;
+        linear-gradient($bp-yellow, $bp-yellow) 48px 50% / calc(100% - 48px) 1.5px no-repeat,
+        // end cap, as on the subtitle's dimension line
+        linear-gradient($bp-yellow, $bp-yellow) 100% 50% / 1.5px 20px no-repeat;
     }
 
     &::after {
