@@ -66,9 +66,11 @@ $pad-x: 72px;
 $pad-top: 50px;
 
 // a square turned 18 degrees: the vortex's own step, used for bullets
-@mixin turned-square($size, $color, $outline: false) {
+// a square bullet, centred on the first line of its item (li line-height: $li-leading)
+$li-leading: 1.38;
+@mixin square-bullet($size, $color, $outline: false) {
   content: ""; position: absolute; left: 0; width: $size; height: $size; box-sizing: border-box;
-  transform: rotate(18deg);
+  top: calc(#{$li-leading * 0.5}em - #{$size * 0.5});
   @if $outline { border: 2.5px solid $color; background: none; }
   @else { background: $color; }
 }
@@ -128,13 +130,13 @@ $gv-callouts: (
 
   .slides section {
     ul, ol { margin: 0 0 22px; padding: 0; list-style: none; display: block; }
-    li { position: relative; margin: 0 0 12px; line-height: 1.38; }
+    li { position: relative; margin: 0 0 12px; line-height: $li-leading; }
     ul > li { padding-left: 34px; }
-    ul > li::before { @include turned-square(10px, $gv-green); top: 0.56em; }
+    ul > li::before { @include square-bullet(10px, $gv-green); }
     ul ul, ol ul, ul ol, ol ol { margin: 12px 0 0; }
     li li { font-size: 0.86em; color: $gv-ink-soft; }
     ul ul > li, ol ul > li { padding-left: 30px; }
-    ul ul > li::before, ol ul > li::before { @include turned-square(9px, $gv-green, true); top: 0.6em; }
+    ul ul > li::before, ol ul > li::before { @include square-bullet(9px, $gv-green, true); }
 
     // numbers: native markers, so they sit on the text's baseline and honour start=
     ol { list-style: decimal outside; padding-left: 1em; }
