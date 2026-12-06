@@ -11,8 +11,8 @@ Any dark `background-color` flips a slide:
 1. Lists, `inline code` and [links](#/title-slide) turn light
 2. Code blocks and callouts follow
 
-```bash
-git init
+```python
+print("hello")
 ```
 
 ## End of section {.center background-color="black"}

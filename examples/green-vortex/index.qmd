@@ -1,6 +1,6 @@
 ---
-title: "Getting started with `git`"
-subtitle: "Never lose your work again"
+title: "Green Vortex"
+subtitle: "An example deck"
 author:
   - name: Your Name
     affiliations: Your Institute
@@ -15,50 +15,11 @@ format:
 
 ## Paper by default
 
-Slides are set on off-white paper, with the five vortex greens as a stepped
-band along the top edge.
+Content slides sit on off-white paper, with a stepped band along the top.
 
-- Keeps the **full history** of every file in your project
-- Go back to any earlier version, at [any time](https://git-scm.com/)
-    - Used by `R`, `Python` and LaTeX projects alike
-    - ~~Only for programmers~~ for everyone
-- The standard tool for code, increasingly for data and papers
-
-## Two columns and a callout
-
-:::: {.columns}
-
-::: {.column}
-### CLI
-
-Type commands like `git status` in a terminal. Works the same everywhere.
-:::
-
-::: {.column}
-### GUI
-
-Click through the same steps in an app such as VS Code.
-:::
-
-::::
-
-::: {.callout-tip}
-## Tip
-
-We learn the CLI first. Every GUI is a layer on top of the same commands.
-:::
-
-## One more thing: `git config`
-
-Run these commands in your terminal to configure git on your computer.
-
-```{.bash code-line-numbers="5"}
-# Add your name
-git config --global user.name "Your Name"
-
-# Add your email address
-git config --global user.email "your.email@example.org"
-```
+- Plain bullets with [links](https://quarto.org/) and `inline code`
+    - and nested ones
+- ~~Strikethrough~~ and **bold**
 
 ## Callouts
 
@@ -70,120 +31,70 @@ A note, with `inline code`.
 :::
 
 ::: {.callout-tip}
-Commit small, related changes together.
+A tip.
 :::
 
 ::: {.callout-important}
-Every commit needs a message.
+Something important.
 :::
 :::
 
 ::: {.column}
 ::: {.callout-warning}
-## Careful
-
-`git reset --hard` throws away uncommitted work.
+A warning.
 :::
 
 ::: {.callout-caution}
-## Caution
-
-Never commit passwords or API keys.
+A caution.
 :::
 :::
 
 ::::
-
-## Everyday commands
-
-| Command       | What it does                       | Changes files? |
-|---------------|------------------------------------|----------------|
-| `git status`  | Shows the state of the repository  | No             |
-| `git add`     | Stages changes for the next commit | No             |
-| `git commit`  | Records a snapshot                 | No             |
-| `git restore` | Restores a file to its last commit | **Yes**        |
-
-: What each command does {#tbl-commands}
-
-## Quote, figure, footnote
-
-:::: {.columns}
-
-::: {.column width="45%"}
-> Commit early, commit often.
-
-Small commits make every change easy to undo.[^undo]
-:::
-
-::: {.column width="55%"}
-![Body mass by species, in grams](images/chart.svg){fig-alt="Bar chart of mean body mass for three penguin species"}
-:::
-
-::::
-
-::: aside
-An aside, for sources and small print.
-:::
-
-[^undo]: `git revert` undoes one commit without touching the rest.
 
 ## Tabs and annotated code
 
 ::: {.panel-tabset}
 
-### macOS
+### Python
 
-Open **Terminal** and check your setup:
-
-```bash
-git --version     # <1>
-git config --list # <2>
+```python
+total = sum(values) # <1>
+mean = total / len(values) # <2>
 ```
-1. Prints the installed version.
-2. Shows your name and email.
+1. Add everything up.
+2. Divide by the count.
 
-### Windows
+### R
 
-Open **Git Bash** and run the same two commands.
+```r
+mean(values)
+```
 
 :::
 
-# Getting started *for real* {vortex="hexagon"}
+## Quote and footnote
 
-Level-one headings open a section on the vortex. Pick the shape with
-`vortex="hexagon"`; otherwise they take turns.
+> A quote sits behind a green rule.
 
-## Practical: `init` {background-color="black"}
+A sentence with a footnote.[^1]
 
-1. Find the file path of the **directory** you created earlier
-2. Open the terminal in VS Code (Git Bash on Windows)
-3. Run `git init` to initialise a new repository there
-
-```bash
-git init
-```
-
-## Incremental lists
-
-Things reveal one by one, as usual:
-
-::: {.incremental}
-- `git add` stages a change
-- `git commit` records it
-- `git log` lists what you have recorded
+::: aside
+An aside, for sources and small print.
 :::
 
-- [x] Task lists keep their checkboxes
-- [ ] and lose the bullet
+[^1]: Footnotes collect at the bottom of the slide.
 
-# On a triangle {vortex="triangle"}
+# Pick a shape {vortex="hexagon"}
 
-# On an octagon {vortex="octagon"}
+Set it with `{vortex="hexagon"}`; otherwise sections take turns.
+
+## White on black {background-color="black"}
+
+1. Any dark `background-color` flips a slide
+2. Lists, code and [links](#/title-slide) turn light
 
 ## End of section {.center background-color="black"}
 
 Any questions?
 
-[Back to the overview](#/paper-by-default)
-
-[Next section: tracking changes](#/getting-started-for-real)
+[Back to the start](#/title-slide)
