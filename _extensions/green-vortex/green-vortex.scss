@@ -34,7 +34,7 @@ $body-color: $gv-ink !default;
 $link-color: $gv-ink-green !default;
 $selection-bg: $gv-dew !default;
 $selection-color: $gv-ink !default;
-$presentation-font-size-root: 35px !default;
+$presentation-font-size-root: 33px !default;
 $presentation-line-height: 1.36 !default;
 $presentation-heading-font: $font-family-sans-serif !default;
 $presentation-heading-color: $gv-ink !default;
@@ -214,7 +214,7 @@ $gv-callouts: (
   // ---------------------------------------------------------------- code
 
   div.sourceCode {
-    background: $gv-card; border: 1px solid $gv-rule; border-radius: 10px; margin: 0 0 18px; overflow: hidden;
+    background: $gv-card; border: 1px solid $gv-rule; border-radius: 10px; margin: 0 0 28px; overflow: hidden;
   }
   div.sourceCode pre, pre.sourceCode { background: none; border: 0; margin: 0; box-shadow: none; width: 100% !important; }
   pre code, div.sourceCode pre code {
