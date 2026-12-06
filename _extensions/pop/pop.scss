@@ -27,17 +27,17 @@ $body-bg: $pop-white !default;
 $body-color: $pop-black !default;
 $link-color: $pop-black !default;
 
-$presentation-font-size-root: 36px !default;
-$presentation-line-height: 1.3 !default;
+$presentation-font-size-root: 33px !default;
+$presentation-line-height: 1.32 !default;
 $presentation-block-margin: 20px !default;
 $presentation-heading-font: $pop-heading-font !default;
 $presentation-heading-font-weight: 400 !default;
 $presentation-heading-letter-spacing: -0.01em !default;
 $presentation-heading-line-height: 1.05 !default;
 $presentation-heading-text-transform: uppercase !default;
-$presentation-h1-font-size: 64px !default;
-$presentation-h2-font-size: 52px !default;
-$presentation-h3-font-size: 28px !default;
+$presentation-h1-font-size: 59px !default;
+$presentation-h2-font-size: 48px !default;
+$presentation-h3-font-size: 26px !default;
 $presentation-title-slide-text-align: left !default;
 
 $code-block-font-size: 20px !default;
@@ -60,7 +60,7 @@ $code-bg: $pop-black !default;
   section#title-slide {
     box-sizing: border-box;
     height: 100%;
-    padding: 36px 50px;
+    padding: 37px 50px;
   }
 }
 
@@ -83,7 +83,7 @@ $code-bg: $pop-black !default;
   width: fit-content;
   max-width: 100%;
   box-sizing: border-box;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   padding: 6px 19px;
   background: $pop-yellow;
   border: $pop-line solid $pop-black;
@@ -123,23 +123,23 @@ $code-bg: $pop-black !default;
   li {
     list-style: none;
     position: relative;
-    padding-left: 44px;
-    margin-bottom: 10px;
+    padding-left: 41px;
+    margin-bottom: 12px;
 
     &::before {
       content: "";
       position: absolute;
       left: 3px;
-      top: 0.36em;
-      width: 17px;
-      height: 17px;
+      top: 0.37em;
+      width: 16px;
+      height: 16px;
       background: $pop-blue;
       outline: 3px solid $pop-black;
     }
   }
 
   ul {
-    margin: 10px 0 0;
+    margin: 12px 0 0;
 
     li::before {
       background: $pop-yellow;
@@ -148,7 +148,7 @@ $code-bg: $pop-black !default;
 }
 
 .reveal ol {
-  margin-left: 44px;
+  margin-left: 41px;
   font-weight: 600;
 
   > li {
@@ -163,8 +163,8 @@ $code-bg: $pop-black !default;
 
 .reveal blockquote {
   @include pop-box($pop-cream);
-  margin: 16px 10px 20px 0;
-  padding: 10px 20px;
+  margin: 18px 10px 22px 0;
+  padding: 12px 20px;
   font-style: normal;
   font-weight: 600;
 
@@ -177,7 +177,7 @@ $code-bg: $pop-black !default;
   left: 50px;
   bottom: 40px;
   font-family: $font-family-monospace;
-  font-size: 22px;
+  font-size: 20px;
   color: $pop-black;
 }
 
@@ -230,7 +230,7 @@ $code-bg: $pop-black !default;
     background: $pop-yellow;
     font-family: $pop-heading-font;
     font-weight: 400;
-    font-size: 24px;
+    font-size: 22px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
@@ -279,7 +279,7 @@ $code-bg: $pop-black !default;
       border: 3px solid $pop-black;
       font-family: $pop-heading-font;
       font-weight: 400;
-      font-size: 22px;
+      font-size: 21px;
       text-transform: uppercase;
       color: $pop-black;
     }
@@ -317,7 +317,7 @@ $code-bg: $pop-black !default;
   display: inline-block;
   padding: 10px 18px;
   font-family: $pop-heading-font;
-  font-size: 28px;
+  font-size: 26px;
   font-style: normal;
   line-height: 1.1;
   text-transform: uppercase;
@@ -340,9 +340,9 @@ $code-bg: $pop-black !default;
 
   .title {
     grid-area: 2 / 1 / 3 / -1;
-    max-width: 900px;
+    max-width: 865px;
     margin: 0;
-    font-size: 104px;
+    font-size: 98px;
     line-height: 0.95;
     letter-spacing: -0.02em;
   }
@@ -351,7 +351,7 @@ $code-bg: $pop-black !default;
     grid-area: 3 / 1 / 4 / -1;
     justify-self: end;
     margin: 8px 0 0;
-    font-size: 32px;
+    font-size: 30px;
   }
 
   // name and affiliation chips wrap onto more rows; the date sits after them
@@ -391,7 +391,7 @@ $code-bg: $pop-black !default;
     padding: 6px 19px;
     background: $pop-white;
     border: $pop-line solid $pop-black;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
   }
 }

@@ -34,24 +34,24 @@ $body-color: $gv-ink !default;
 $link-color: $gv-ink-green !default;
 $selection-bg: $gv-dew !default;
 $selection-color: $gv-ink !default;
-$presentation-font-size-root: 38px !default;
-$presentation-line-height: 1.35 !default;
+$presentation-font-size-root: 35px !default;
+$presentation-line-height: 1.36 !default;
 $presentation-heading-font: $font-family-sans-serif !default;
 $presentation-heading-color: $gv-ink !default;
 $presentation-heading-font-weight: 800 !default;
 $presentation-heading-line-height: 1.1 !default;
 $presentation-heading-letter-spacing: -0.02em !default;
 $presentation-heading-text-transform: none !default;
-$presentation-h1-font-size: 100px !default;
-$presentation-h2-font-size: 60px !default;
-$presentation-h3-font-size: 42px !default;
-$presentation-h4-font-size: 38px !default;
+$presentation-h1-font-size: 94px !default;
+$presentation-h2-font-size: 56px !default;
+$presentation-h3-font-size: 38px !default;
+$presentation-h4-font-size: 35px !default;
 $presentation-block-margin: 20px !default;
 $code-color: $gv-forest !default;
 $code-bg: $gv-chip !default;
 $code-block-bg: $gv-card !default;
 $code-block-border-color: $gv-rule !default;
-$code-block-font-size: 19px !default;
+$code-block-font-size: 18px !default;
 $callout-color-note: $gv-green !default;
 $callout-color-tip: $gv-leaf !default;
 $callout-color-important: $gv-deep !default;
@@ -63,11 +63,11 @@ $callout-color-caution: $gv-caution !default;
 @import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap");
 
 $pad-x: 72px;
-$pad-top: 44px;
+$pad-top: 46px;
 
 // a square turned 18 degrees: the vortex's own step, used for bullets
 // a square bullet, centred on the first line of its item (li line-height: $li-leading)
-$li-leading: 1.3;
+$li-leading: 1.32;
 @mixin square-bullet($size, $color, $outline: false) {
   content: ""; position: absolute; left: 0; width: $size; height: $size; box-sizing: border-box;
   top: calc(#{$li-leading * 0.5}em - #{$size * 0.5});
@@ -104,9 +104,9 @@ $gv-callouts: (
     padding: $pad-top $pad-x 0; box-sizing: border-box;
   }
   h1, h2, h3, h4 { text-wrap: balance; }
-  .slides section h2 { margin: 0 0 24px; }
-  .slides section h3 { margin: 0 0 16px; font-weight: 700; letter-spacing: -0.01em; color: $gv-ink-green; }
-  .slides section h4 { margin: 0 0 14px; font-weight: 700; letter-spacing: -0.01em; }
+  .slides section h2 { margin: 0 0 25px; }
+  .slides section h3 { margin: 0 0 15px; font-weight: 700; letter-spacing: -0.01em; color: $gv-ink-green; }
+  .slides section h4 { margin: 0 0 13px; font-weight: 700; letter-spacing: -0.01em; }
   h1 em, h2 em, h3 em, .title em { font-style: normal; color: $gv-ink-green; }
   p { margin: 0 0 20px; }
   strong, b { font-weight: 700; }
@@ -130,13 +130,13 @@ $gv-callouts: (
 
   .slides section {
     ul, ol { margin: 0 0 22px; padding: 0; list-style: none; display: block; }
-    li { position: relative; margin: 0 0 8px; line-height: $li-leading; }
-    ul > li { padding-left: 48px; }
-    ul > li::before { @include square-bullet(14px, $gv-green); }
-    ul ul, ol ul, ul ol, ol ol { margin: 8px 0 0; }
+    li { position: relative; margin: 0 0 9px; line-height: $li-leading; }
+    ul > li { padding-left: 44px; }
+    ul > li::before { @include square-bullet(13px, $gv-green); }
+    ul ul, ol ul, ul ol, ol ol { margin: 9px 0 0; }
     li li { font-size: 0.86em; color: $gv-ink-soft; }
-    ul ul > li, ol ul > li { padding-left: 40px; }
-    ul ul > li::before, ol ul > li::before { @include square-bullet(12px, $gv-green, true); }
+    ul ul > li, ol ul > li { padding-left: 38px; }
+    ul ul > li::before, ol ul > li::before { @include square-bullet(11px, $gv-green, true); }
 
     // numbers: native markers, so they sit on the text's baseline and honour start=
     ol { list-style: decimal outside; padding-left: 1em; }
@@ -161,7 +161,7 @@ $gv-callouts: (
 
   // ---------------------------------------------------------------- columns, figures, tables
 
-  .columns { display: flex; gap: 48px; margin-bottom: 24px; }
+  .columns { display: flex; gap: 48px; margin-bottom: 22px; }
   .columns > .column { flex: 1 1 0; min-width: 0; width: auto; }
   .columns > .column[style*="width"] { flex: 0 1 auto; }
   .columns > .column > :last-child { margin-bottom: 0; }
@@ -171,14 +171,14 @@ $gv-callouts: (
   .slides section img { border-radius: 6px; }
   .slides section img.slide-logo, .slides section .r-stretch { border-radius: 0; }
   figcaption, .figure-caption, .quarto-figure figcaption, .slides section caption {
-    font-size: 22px; line-height: 1.45; color: $gv-muted; text-align: left; margin-top: 12px;
+    font-size: 20px; line-height: 1.45; color: $gv-muted; text-align: left; margin-top: 12px;
   }
   .quarto-figure-center > figure > p, .quarto-figure-center > figure > figcaption { text-align: left; }
 
   table { border-collapse: collapse; font-size: 0.76em; line-height: 1.35; width: 100%; margin: 0 0 22px; }
   table caption { caption-side: top; padding: 0 0 10px; margin: 0; }
   // rules sit on the rows, so they run unbroken across cells at any zoom
-  table th, table td { padding: 12px 24px 12px 0; border: 0; vertical-align: baseline; }
+  table th, table td { padding: 11px 22px 11px 0; border: 0; vertical-align: baseline; }
   table th { font-weight: 700; }
   table thead tr { border: 0; border-bottom: 2px solid $gv-green; }
   table tbody tr { border: 0; border-bottom: 1px solid $gv-rule; }
@@ -188,7 +188,7 @@ $gv-callouts: (
   table td, table th { font-variant-numeric: tabular-nums; }
 
   .slides section blockquote {
-    width: auto; margin: 0 0 28px; padding: 2px 0 2px 28px;
+    width: auto; margin: 0 0 26px; padding: 2px 0 2px 26px;
     border-left: 0.16em solid $gv-green; background: none; box-shadow: none;
     font-style: normal; color: $gv-ink-soft; font-size: 1.02em;
     p:last-child { margin-bottom: 0; }
@@ -197,11 +197,11 @@ $gv-callouts: (
   // footnotes and asides: Quarto gathers both in an <aside> at the foot of the slide
   .slides section > aside, .slides section aside.aside {
     position: absolute; left: $pad-x; right: $pad-x; top: auto; bottom: 50px; width: auto; margin: 0;
-    font-size: 22px; line-height: 1.45; color: $gv-muted;
+    font-size: 20px; line-height: 1.45; color: $gv-muted;
     p { margin: 0 0 4px; }
-    ol.aside-footnotes { margin: 6px 0 0; padding-left: 1.5em; font-size: 22px; }
-    ol.aside-footnotes > li { margin: 0 0 2px; padding: 0 0 0 0.2em; font-size: 22px; color: $gv-muted; }
-    ol.aside-footnotes > li::marker { font-size: 20px; }
+    ol.aside-footnotes { margin: 6px 0 0; padding-left: 1.5em; font-size: 20px; }
+    ol.aside-footnotes > li { margin: 0 0 2px; padding: 0 0 0 0.2em; font-size: 20px; color: $gv-muted; }
+    ol.aside-footnotes > li::marker { font-size: 18px; }
     ol.aside-footnotes > li p { display: inline; }
   }
   sup, .footnote-ref { color: $gv-ink-green; }
@@ -214,8 +214,8 @@ $gv-callouts: (
   }
   div.sourceCode pre, pre.sourceCode { background: none; border: 0; margin: 0; box-shadow: none; width: 100% !important; }
   pre code, div.sourceCode pre code {
-    font-family: $font-family-monospace; font-size: 19px; font-weight: 400; line-height: 1.6;
-    padding: 16px 18px; max-height: 470px; background: none; color: $gv-ink;
+    font-family: $font-family-monospace; font-size: 18px; font-weight: 400; line-height: 1.62;
+    padding: 16px 19px; max-height: 470px; background: none; color: $gv-ink;
   }
   div.sourceCode pre code { display: block; width: max-content; min-width: 100%; box-sizing: border-box; }
   div.sourceCode pre code > span { display: inline-block; min-width: 100%; }
@@ -227,7 +227,7 @@ $gv-callouts: (
   div.sourceCode pre code.has-line-highlights > span.highlight-line { background: none; }
   .code-with-filename .code-with-filename-file {
     background: none; border: 0; padding: 0 0 8px; margin: 0;
-    pre { background: none; padding: 0; font-family: $font-family-monospace; font-size: 20px; color: $gv-muted; }
+    pre { background: none; padding: 0; font-family: $font-family-monospace; font-size: 18px; color: $gv-muted; }
     pre strong { font-weight: 500; }
   }
   .code-copy-button { color: $gv-muted; }
@@ -257,7 +257,7 @@ $gv-callouts: (
     grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; row-gap: 6px;
     margin: 0 0 18px; font-size: 0.76em; line-height: 1.4;
     dt {
-      width: 1.5em; height: 1.5em; margin: 0.06em 0 0; line-height: 1.4em; font-size: 20px;
+      width: 1.5em; height: 1.5em; margin: 0.06em 0 0; line-height: 1.4em; font-size: 18px;
       font-family: $font-family-monospace; font-weight: 700; text-align: center;
       color: $gv-ink-green; border: 1.5px solid $gv-ink-green; border-radius: 50%; box-sizing: border-box;
     }
@@ -279,7 +279,7 @@ $gv-callouts: (
 
     div.callout-body { display: block; margin: 0 !important; padding: 0; font-weight: 400; }
     div.callout-title {
-      display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 20px;
+      display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 19px;
       background: var(--gv-callout-tint) !important; border: 0; opacity: 1;
       font-size: 1em; font-weight: 700; color: $gv-ink;
       p { margin: 0 !important; color: inherit; font-size: 1em; }
@@ -292,14 +292,14 @@ $gv-callouts: (
       -webkit-mask: var(--gv-callout-icon) center / contain no-repeat;
       mask: var(--gv-callout-icon) center / contain no-repeat;
     }
-    div.callout-content { padding: 12px 20px 14px !important; color: $gv-ink; }
+    div.callout-content { padding: 12px 19px 14px !important; color: $gv-ink; }
     div.callout-content p { margin: 0 0 10px !important; }
     div.callout-content > :last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
     ul, ol { margin-bottom: 10px; }
     div.sourceCode { margin: 4px 0 10px; }
 
     // without a title (appearance="simple" or title=""): icon and text on one row
-    &:not(.callout-titled) div.callout-body { display: flex; align-items: flex-start; gap: 12px; padding: 0 0 0 20px; }
+    &:not(.callout-titled) div.callout-body { display: flex; align-items: flex-start; gap: 12px; padding: 0 0 0 19px; }
     &:not(.callout-titled) .callout-icon-container { padding-top: calc(12px + 0.2em); }
     &:not(.callout-titled) div.callout-content { flex: 1; min-width: 0; padding-left: 0 !important; }
     &:not(.callout-titled) div.callout-content > :first-child { margin-top: 0 !important; }
@@ -330,7 +330,7 @@ $gv-callouts: (
       > li { margin: 0; }
       a {
         display: block; padding: 6px 14px; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent;
-        font-size: 28px; font-weight: 600; color: $gv-muted; text-decoration: none; background: none;
+        font-size: 26px; font-weight: 600; color: $gv-muted; text-decoration: none; background: none;
       }
       li.active a, a[aria-selected="true"] { color: $gv-ink; border-bottom-color: $gv-green; }
     }
@@ -451,19 +451,19 @@ $gv-callouts: (
     display: flex; flex-direction: column; gap: 0;
   }
   .vortex-title .subtitle {
-    order: -1; max-width: 560px; margin: 0 0 16px; @include label(24px, $gv-mint); line-height: 1.35;
+    order: -1; max-width: 560px; margin: 0 0 16px; @include label(22px, $gv-mint); line-height: 1.35;
   }
   .vortex-title .title {
-    margin: 0; max-width: 760px; font-size: 88px; line-height: 1.02; font-weight: 800;
+    margin: 0; max-width: 640px; font-size: 83px; line-height: 1.02; font-weight: 800;
     letter-spacing: -0.025em; color: $gv-night-text;
   }
   .vortex-title .title em, .vortex-title .title code { color: $gv-mint; }
   .vortex-meta { margin-top: 28px; }
   .vortex-meta p { margin: 0; }
-  .vortex-author { font-size: 32px; font-weight: 600; line-height: 1.35; color: $gv-night-text; }
+  .vortex-author { font-size: 30px; font-weight: 600; line-height: 1.35; color: $gv-night-text; }
   .vortex-author + .vortex-author { margin-top: 2px; }
   .vortex-author a { color: inherit; text-decoration: none; }
-  .vortex-byline { margin-top: 4px !important; font-size: 24px; line-height: 1.45; color: $gv-night-muted; }
+  .vortex-byline { margin-top: 4px !important; font-size: 22px; line-height: 1.45; color: $gv-night-muted; }
   .vortex-byline:empty { display: none; }
   .vortex-byline > span + span::before { content: "\00a0·\00a0"; }
 
@@ -473,17 +473,17 @@ $gv-callouts: (
     top: 0 !important; height: 100%; padding: 0 $pad-x !important; color: $gv-night-text;
     &[style*="display: block"] { display: flex !important; flex-direction: column; justify-content: center; }
     h1 {
-      max-width: 66%; margin: 0; font-size: 100px; line-height: 1.02;
+      max-width: 65%; margin: 0; font-size: 94px; line-height: 1.02;
       letter-spacing: -0.025em; color: $gv-night-text;
     }
     h1 + * { margin-top: 24px; }
-    p { max-width: 60%; font-size: 34px; color: #d4ddd7; }
+    p { max-width: 59%; font-size: 31px; color: #d4ddd7; }
   }
 
   // ---------------------------------------------------------------- centred dark slides: "end of section"
 
   .slides section.center.has-dark-background:not(.vortex-section) {
-    h2 { font-size: 80px; color: $gv-mint; margin-bottom: 18px; }
+    h2 { font-size: 76px; color: $gv-mint; margin-bottom: 18px; }
     a { text-underline-offset: 0.2em; }
   }
 
@@ -500,7 +500,7 @@ $gv-callouts: (
   // [label]{.sticker}: a small tag in the vortex's deepest green
   span.sticker {
     display: inline-flex; align-items: center; gap: 0.6em; padding: 0.55em 1em 0.5em 0.9em;
-    background: $gv-deep; border-radius: 6px; @include label(20px, $gv-dew); line-height: 1;
+    background: $gv-deep; border-radius: 6px; @include label(18px, $gv-dew); line-height: 1;
   }
   span.sticker::before {
     content: ""; width: 0.6em; height: 0.6em; background: $gv-mint; transform: rotate(18deg); flex: none;
