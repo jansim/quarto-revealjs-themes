@@ -337,7 +337,7 @@ $gv-callouts: (
     .tab-content { border: 0; padding: 0; }
   }
 
-  // ---------------------------------------------------------------- chrome: footer, slide number, progress, band, logo
+  // ---------------------------------------------------------------- chrome: footer, slide number, progress, logo
 
   .footer, .footer.footer-default {
     left: 0; right: 0; bottom: 14px; width: auto; text-align: center;
@@ -352,15 +352,6 @@ $gv-callouts: (
   }
   .slide-number a { color: inherit; text-decoration: none; }
   .progress { height: 4px; background: rgba(54, 134, 79, 0.14); color: $gv-green; }
-
-  // the stepped band: five vortex greens along the bottom edge of light slides
-  // (only on paper: any background of a slide's own, a colour, photo, video or iframe, drops it;
-  // reveal.js shows the progress bar with an inline display: block, and then the bar takes its place)
-  &:not(:has(> .progress[style*="block"])) .backgrounds .slide-background:not(.stack):not([style*="background"]) > .slide-background-content:not([style*="background"]):not(:has(video, iframe))::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
-    background: linear-gradient(90deg,
-      $gv-deep 0 20%, $gv-forest 20% 40%, $gv-leaf 40% 60%, $gv-mint 60% 80%, $gv-dew 80% 100%);
-  }
 
   // logo: title slide only, on a white tile so any full-colour logo reads on the vortex
   .slide-logo { display: none !important; }
@@ -507,9 +498,4 @@ $gv-callouts: (
   }
   .has-dark-background span.sticker { background: $gv-dew; color: $gv-deep; }
   .has-dark-background span.sticker::before { background: $gv-green; }
-}
-
-// the speaker view and print share these colours
-@media print {
-  .reveal .backgrounds .slide-background .slide-background-content::after { content: none; }
 }
