@@ -15,7 +15,7 @@ format:
 
 ## Paper by default
 
-Content slides sit on off-white paper, with a stepped band along the bottom.
+Content slides sit on off-white paper.
 
 - Plain bullets with [links](https://quarto.org/) and `inline code`
     - and nested ones
