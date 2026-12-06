@@ -15,7 +15,7 @@ contributes:
       margin: 0
       center: false
       slide-number: true
-      progress: true
+      progress: false
       transition: fade
       transition-speed: fast
       background-transition: fade
