@@ -20,9 +20,6 @@ format:
     vortex: square          # shape behind the title slide
 ```
 
-The [example deck](https://jansim.github.io/quarto-revealjs-themes/examples/green-vortex/)
-([source](../../examples/green-vortex/index.qmd)) shows everything below in use.
-
 Everything is plain Quarto: there are no custom classes to learn. The theme works
 at Quarto's default 1050 × 700 and at 16:9 (`width: 1280`, `height: 720`).
 

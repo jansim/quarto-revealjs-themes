@@ -39,5 +39,4 @@ format: riso-revealjs
 :::
 
 Bergluft also adds elements of its own (trail overviews, signposts, field notes),
-shown in [its own deck](examples/bergluft/). Green Vortex has
-[a deck of its own](examples/green-vortex/) too, for its dark slides, callouts and vortex shapes.
+shown in [its own deck](examples/bergluft/).
