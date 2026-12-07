@@ -23,6 +23,16 @@ format:
 The [example deck](https://jansim.github.io/quarto-revealjs-themes/examples/bergluft/)
 ([source](../../examples/bergluft/index.qmd)) shows everything below in use.
 
+## Matching backgrounds
+
+[Contour Line Backgrounds](https://simson.io/tools/media/contour-backgrounds/)
+draws elevation-line backdrops from invented terrain or real places, as PNG or
+SVG, in the same spirit as the theme's contour maps. Use one behind a slide:
+
+```markdown
+## Title {background-image="contours.svg"}
+```
+
 ## What it adds
 
 | Markdown | Result |
