@@ -26,6 +26,17 @@ The [example deck](https://jansim.github.io/quarto-revealjs-themes/examples/gree
 Everything is plain Quarto: there are no custom classes to learn. The theme works
 at Quarto's default 1050 × 700 and at 16:9 (`width: 1280`, `height: 720`).
 
+## A moving vortex
+
+[Greenhue Vortex](https://simson.io/tools/media/greenhue-vortex/) renders the
+same spiral of nested green polygons as a seamless MP4 loop, twisting or zooming
+in endlessly. Use it as a moving background, e.g. for a section slide (give it
+a dark `background-color` so the text turns white):
+
+```markdown
+# Section {background-video="vortex.mp4" background-video-loop="true" background-color="#002813"}
+```
+
 ## What it adds
 
 | Markdown | Result |

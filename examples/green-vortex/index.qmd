@@ -88,6 +88,16 @@ An aside, for sources and small print.
 
 Set it with `{vortex="hexagon"}`; otherwise sections take turns.
 
+## Set the vortex in motion
+
+[Greenhue Vortex](https://simson.io/tools/media/greenhue-vortex/) renders the same spiral as a seamless MP4 loop, twisting or zooming in endlessly.
+
+Use one as a moving background on any slide:
+
+- `background-video="vortex.mp4"`
+- `background-video-loop="true"`
+- a dark `background-color`, so the text turns white
+
 ## White on black {background-color="black"}
 
 1. Any dark `background-color` flips a slide

@@ -241,6 +241,18 @@ An alternative section header: the heading is the sign, with an optional time an
 - The silhouette stays pale and behind the content
 - Use it to break up a long run of text slides
 
+## Make your own contours
+
+::: {.syntax}
+`## Title {background-image="contours.svg"}`
+:::
+
+::: {.fieldnote label="Field kit"}
+[Contour Line Backgrounds](https://simson.io/tools/media/contour-backgrounds/) draws elevation lines from invented terrain or a real place, as PNG or SVG.
+
+Drop one behind a slide with `background-image`.
+:::
+
 ## Thank you {.summit}
 
 ::: {.syntax}
